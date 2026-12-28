@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ҚР білім беру ұйымдарының НҚА базасы / База НПА организаций образования РК — SkAi</title>
+  <style>
+:root {
+  --bg: #FAF7F0;
+  --surface: #FFFFFF;
+  --surface-soft: #F6F2E8;
+  --border: #E5DEC9;
+  --border-strong: #D4C8A8;
+  --sapphire: #0F4C81;
+  --sapphire-dark: #0A375F;
+  --sapphire-soft: #EAF2FA;
+  --emerald: #0E7A5F;
+  --emerald-dark: #0A5E49;
+  --emerald-soft: #E7F5F0;
+  --gold: #C9972C;
+  --gold-dark: #9B7117;
+  --gold-soft: #FBF4E2;
+  --ink: #172538;
+  --muted: #52637A;
+  --radius: 14px;
+  --radius-sm: 9px;
+  --shadow-sm: 0 2px 8px rgba(15, 76, 129, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 76, 129, 0.09);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", "Noto Sans", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Top Kazakh-inspired geometric ornamental strip (pure CSS, no SVG) */
+.ornament-strip {
+  height: 10px;
+  background-color: var(--sapphire-dark);
+  background-image:
+    linear-gradient(135deg, rgba(201,151,44,0.85) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(201,151,44,0.85) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(14,122,95,0.85) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(14,122,95,0.85) 25%, var(--sapphire-dark) 25%);
+  background-position: 10px 0, 10px 0, 0 0, 0 0;
+  background-size: 20px 10px;
+  background-repeat: repeat;
+}
+
+.ornament-divider {
+  height: 3px;
+  background: linear-gradient(90deg, var(--sapphire), var(--gold), var(--emerald), var(--gold), var(--sapphire));
+  opacity: 0.9;
+}
+
+/* Hero Header */
+.hero {
+  background: linear-gradient(135deg, #0D3F6D 0%, #0F4C81 55%, #0D6556 100%);
+  color: #FFFFFF;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 85% 20%, rgba(201, 151, 44, 0.16) 0%, transparent 45%),
+                    radial-gradient(circle at 10% 90%, rgba(14, 122, 95, 0.22) 0%, transparent 40%);
+  pointer-events: none;
+}
+.hero-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 26px 24px 28px;
+  position: relative;
+  z-index: 1;
+}
+.hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(201, 151, 44, 0.2);
+  border: 1px solid rgba(201, 151, 44, 0.65);
+  color: #FCE8B8;
+  font-weight: 700;
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+}
+.brand-badge .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #F4C95D;
+}
+.verified-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #E7F5F0;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+/* Language Switcher */
+.lang-switch {
+  display: inline-flex;
+  background: rgba(8, 30, 52, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 3px;
+}
+.lang-btn {
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  padding: 7px 13px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+.lang-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.lang-btn.active {
+  background: #FFFFFF;
+  color: var(--sapphire-dark);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.16);
+}
+
+.hero-main {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.hero-titles { max-width: 780px; }
+.hero-title-kaz {
+  margin: 0 0 4px;
+  font-size: clamp(21px, 2.7vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+.hero-title-rus {
+  margin: 0 0 10px;
+  font-size: clamp(16px, 2vw, 22px);
+  font-weight: 600;
+  color: #DCEBF8;
+  line-height: 1.25;
+}
+.hero-sub {
+  margin: 0;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.84);
+  line-height: 1.45;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.stat-card {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 10px 16px;
+  min-width: 106px;
+  backdrop-filter: blur(4px);
+}
+.stat-num {
+  font-size: 22px;
+  font-weight: 800;
+  color: #FCE8B8;
+  line-height: 1.1;
+}
+.stat-lbl {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.84);
+  margin-top: 3px;
+}
+
+/* Controls Panel */
+.controls-wrap {
+  max-width: 1320px;
+  margin: -14px auto 0;
+  padding: 0 24px;
+  position: relative;
+  z-index: 5;
+}
+.controls-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  padding: 18px 20px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.search-box {
+  position: relative;
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 16px;
+  pointer-events: none;
+}
+.search-input {
+  width: 100%;
+  padding: 12px 38px 12px 40px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 10px;
+  font-size: 14.5px;
+  color: var(--ink);
+  background: #FFFDF9;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.search-input:focus {
+  outline: none;
+  border-color: var(--sapphire);
+  box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.13);
+  background: #FFFFFF;
+}
+.search-clear {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: var(--surface-soft);
+  color: var(--muted);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 14px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.search-clear.visible { display: inline-flex; }
+
+.toolbar-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-strong);
+  background: #FFFFFF;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.tool-btn:hover { border-color: var(--sapphire); color: var(--sapphire); background: var(--sapphire-soft); }
+.tool-btn.fav-active {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+  color: var(--gold-dark);
+}
+.tool-btn.reset-btn {
+  border-color: #E3B5A8;
+  color: #9A3412;
+  background: #FFF7F5;
+}
+.tool-btn.reset-btn:hover { background: #FEECE7; }
+
+/* Roles Filter Bar */
+.roles-section {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #EFEAE0;
+}
+.roles-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.roles-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.role-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  max-width: 100%;
+}
+.role-chip:hover {
+  border-color: var(--sapphire);
+  background: var(--sapphire-soft);
+  color: var(--sapphire-dark);
+}
+.role-chip.active {
+  background: var(--sapphire);
+  border-color: var(--sapphire);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(15, 76, 129, 0.25);
+}
+.role-chip .chip-count {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(15, 76, 129, 0.1);
+  color: var(--sapphire-dark);
+}
+.role-chip.active .chip-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+
+/* Main Workspace Layout */
+.layout {
+  max-width: 1320px;
+  margin: 22px auto 48px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 295px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+/* Sidebar TOC */
+.sidebar {
+  position: sticky;
+  top: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  max-height: calc(100vh - 32px);
+  display: flex;
+  flex-direction: column;
+}
+.sidebar-head {
+  padding: 13px 16px;
+  background: linear-gradient(180deg, #FBF8F1 0%, #F4EEE0 100%);
+  border-bottom: 1px solid var(--border);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--sapphire-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  overflow-y: auto;
+}
+.toc-item { margin-bottom: 3px; }
+.toc-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  padding: 7px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--ink);
+  font-size: 12.5px;
+  line-height: 1.3;
+  transition: background 0.14s, color 0.14s;
+}
+.toc-link:hover { background: var(--sapphire-soft); color: var(--sapphire-dark); }
+.toc-roman {
+  flex: 0 0 36px;
+  font-weight: 800;
+  color: var(--gold-dark);
+  font-size: 11.5px;
+  padding-top: 1px;
+}
+.toc-text { flex: 1; min-width: 0; }
+.toc-sub {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.toc-cnt {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--muted);
+}
+
+/* Results Summary Bar */
+.results-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  font-size: 13.5px;
+}
+.results-bar strong { color: var(--sapphire-dark); }
+.results-bar .active-role-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--emerald-soft);
+  color: var(--emerald-dark);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Accordion Block */
+.npa-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: border-color 0.16s;
+}
+.npa-block[open] { border-color: #C7D8EA; }
+
+.block-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 16px 20px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF7F0 100%);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  user-select: none;
+}
+.block-summary::-webkit-details-marker { display: none; }
+.block-summary:hover { background: #F5F8FC; }
+
+.block-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  min-width: 0;
+  flex: 1;
+}
+.block-roman {
+  flex: 0 0 auto;
+  min-width: 44px;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: 9px;
+  background: var(--sapphire);
+  color: #FCE8B8;
+  font-weight: 800;
+  font-size: 13.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.03em;
+  box-shadow: inset 0 -2px 0 rgba(0,0,0,0.18);
+}
+.block-headings { min-width: 0; flex: 1; }
+.block-kaz {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.block-rus {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-top: 2px;
+  line-height: 1.3;
+}
+.block-roles-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+.block-role-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: var(--gold-soft);
+  border: 1px solid #EBD7A7;
+  color: var(--gold-dark);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.block-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  padding-top: 4px;
+}
+.block-count {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--sapphire-soft);
+  color: var(--sapphire-dark);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.block-chevron {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--surface-soft);
+  color: var(--sapphire);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  transition: transform 0.2s ease;
+}
+.npa-block[open] .block-chevron {
+  transform: rotate(180deg);
+  background: var(--sapphire);
+  color: #FFFFFF;
+}
+
+.block-body {
+  padding: 12px 18px 18px;
+  border-top: 1px solid #EDE7D9;
+  background: #FCFBF8;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+/* NPA Card */
+.npa-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--sapphire);
+  border-radius: 11px;
+  padding: 14px 16px;
+  transition: box-shadow 0.16s, border-color 0.16s;
+}
+.npa-card:hover {
+  box-shadow: 0 4px 14px rgba(15, 76, 129, 0.08);
+  border-left-color: var(--gold);
+}
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.card-meta-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.doc-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 6px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border-strong);
+  color: var(--sapphire-dark);
+  font-size: 12px;
+  font-weight: 800;
+}
+.doc-req {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--emerald-dark);
+  background: var(--emerald-soft);
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+.card-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.icon-btn {
+  border: 1px solid var(--border);
+  background: #FFFFFF;
+  color: var(--muted);
+  border-radius: 7px;
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.icon-btn:hover { border-color: var(--sapphire); color: var(--sapphire); background: var(--sapphire-soft); }
+.icon-btn.starred {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+  color: var(--gold-dark);
+}
+
+.doc-lang-row {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin-bottom: 7px;
+}
+.lang-tag {
+  flex: 0 0 36px;
+  text-align: center;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 0;
+  border-radius: 5px;
+  letter-spacing: 0.04em;
+}
+.lang-tag.kaz { background: var(--sapphire-soft); color: var(--sapphire-dark); }
+.lang-tag.rus { background: var(--emerald-soft); color: var(--emerald-dark); }
+
+.doc-title-link {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  transition: color 0.14s;
+  word-break: break-word;
+}
+.doc-title-link.rus-text { font-weight: 500; color: #2B3D54; }
+.doc-title-link:hover { color: var(--sapphire); text-decoration: underline; }
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: 1px dashed #ECE6D8;
+}
+.adilet-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+.adilet-btn.kaz-btn {
+  background: var(--sapphire);
+  color: #FFFFFF;
+}
+.adilet-btn.kaz-btn:hover { background: var(--sapphire-dark); transform: translateY(-1px); }
+.adilet-btn.rus-btn {
+  background: var(--emerald);
+  color: #FFFFFF;
+}
+.adilet-btn.rus-btn:hover { background: var(--emerald-dark); transform: translateY(-1px); }
+
+/* Empty state */
+.empty-state {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--muted);
+}
+.empty-state h3 { margin: 0 0 6px; color: var(--ink); }
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: #F4EFE4;
+  padding: 20px 24px;
+  margin-top: 32px;
+}
+.footer-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--muted);
+}
+.footer-brand { font-weight: 800; color: var(--sapphire-dark); }
+.top-btn {
+  border: 1px solid var(--border-strong);
+  background: #FFFFFF;
+  color: var(--sapphire-dark);
+  padding: 7px 13px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.top-btn:hover { background: var(--sapphire-soft); }
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--sapphire-dark);
+  color: #FFFFFF;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: all 0.2s ease;
+  z-index: 100;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* Highlight search match */
+mark.hl {
+  background: #FCE8A6;
+  color: var(--ink);
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+
+/* School Official 2026-2027 Statement Banner */
+.school-banner {
+  margin: 0 0 16px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(252, 232, 184, 0.36);
+  border-left: 4px solid #F4C95D;
+  backdrop-filter: blur(4px);
+}
+.school-banner-row {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: #FFFFFF;
+}
+.school-banner-row + .school-banner-row {
+  margin-top: 7px;
+  padding-top: 7px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.2);
+}
+.school-banner-row.rus-row {
+  color: #E7F2FC;
+}
+.banner-tag {
+  flex: 0 0 36px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 0;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+  background: rgba(244, 201, 93, 0.24);
+  color: #FCE8B8;
+  border: 1px solid rgba(244, 201, 93, 0.5);
+}
+
+/* Quick situational search chips */
+.quick-chips-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: 1px dashed #ECE6D8;
+}
+.quick-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-right: 2px;
+}
+.quick-chip {
+  border: 1px solid rgba(15, 76, 129, 0.22);
+  background: var(--sapphire-soft);
+  color: var(--sapphire-dark);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+.quick-chip:hover {
+  background: var(--sapphire);
+  color: #FFFFFF;
+  border-color: var(--sapphire);
+}
+.quick-chip.active {
+  background: var(--emerald);
+  color: #FFFFFF;
+  border-color: var(--emerald);
+}
+
+/* Short article cheat-sheet note inside NPA card */
+.doc-note {
+  margin-top: 9px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: var(--gold-soft);
+  border: 1px solid rgba(201, 151, 44, 0.35);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #3D2E0B;
+}
+.doc-note-row + .doc-note-row {
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px dashed rgba(155, 113, 23, 0.24);
+}
+.doc-note-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--gold-dark);
+  margin-right: 6px;
+  letter-spacing: 0.04em;
+}
+
+/* Responsive */
+@media (max-width: 1040px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+}
+@media (max-width: 640px) {
+  .hero-inner { padding: 18px 14px 22px; }
+  .controls-wrap { padding: 0 12px; }
+  .controls-card { padding: 14px 12px; }
+  .layout { padding: 0 12px; margin-top: 16px; }
+  .hero-stats { width: 100%; }
+  .stat-card { flex: 1 1 88px; padding: 8px 10px; min-width: 0; }
+  .stat-num { font-size: 18px; }
+  .block-summary { padding: 13px 12px; gap: 10px; }
+  .block-roman { min-width: 36px; height: 30px; font-size: 12px; }
+  .block-kaz { font-size: 14.5px; }
+  .block-rus { font-size: 13px; }
+  .block-body { padding: 10px 10px 14px; }
+  .npa-card { padding: 12px; }
+  .lang-btn { padding: 6px 9px; font-size: 12px; }
+  .tool-btn { padding: 8px 10px; font-size: 12px; }
+  .role-chip { padding: 5px 10px; font-size: 12px; }
+  .adilet-btn { flex: 1 1 auto; justify-content: center; font-size: 12px; padding: 8px 10px; }
+}
+</style>
+</head>
+<body>
+  <div class="ornament-strip" aria-hidden="true"></div>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div class="brand-row">
+          <span class="brand-badge"><span class="dot"></span>SkAi • Білім беру НҚА</span>
+          <span class="verified-pill">✓ Әділет • актуальные редакции (280/280)</span>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Язык отображения">
+          <button type="button" class="lang-btn active" data-lang="both">Қаз + Рус</button>
+          <button type="button" class="lang-btn" data-lang="kaz">Қазақша</button>
+          <button type="button" class="lang-btn" data-lang="rus">Русский</button>
+        </div>
+      </div>
+      <div class="school-banner" role="region" aria-label="Официальное наименование школы">
+        <div class="school-banner-row kaz-row" id="schoolBannerKaz">
+          <span class="banner-tag">ҚАЗ</span>
+          <span>Қостанай облысы әкімдігі білім басқармасының «Денисов ауданы білім бөлімінің Қырым жалпы білім беретін мектебі» КММ 2026–2027 оқу жылында өз қызметін Қазақстан Республикасының мына нормативтік құқықтық актілеріне сәйкес жүзеге асырады:</span>
+        </div>
+        <div class="school-banner-row rus-row" id="schoolBannerRus">
+          <span class="banner-tag">РУС</span>
+          <span>КГУ «Крымская общеобразовательная школа отдела образования Денисовского района» Управления образования акимата Костанайской области осуществляет свою деятельность в 2026–2027 учебном году в соответствии со следующими нормативными правовыми актами Республики Казахстан:</span>
+        </div>
+      </div>
+      <div class="hero-main">
+        <div class="hero-titles">
+          <h1 class="hero-title-kaz" id="heroKaz">ҚР білім беру ұйымдарының НҚА базасы</h1>
+          <div class="hero-title-rus" id="heroRus">База НПА организаций образования Республики Казахстан</div>
+          <p class="hero-sub" id="heroSub"></p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card"><div class="stat-num">24</div><div class="stat-lbl">Бөлім / Блоков</div></div>
+          <div class="stat-card"><div class="stat-num">140</div><div class="stat-lbl">НҚА / Документов</div></div>
+          <div class="stat-card"><div class="stat-num">10</div><div class="stat-lbl">Лауазым / Должностей</div></div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="ornament-divider" aria-hidden="true"></div>
+
+  <section class="controls-wrap" aria-label="Поиск и фильтры">
+    <div class="controls-card">
+      <div class="search-row">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input type="search" id="searchInput" class="search-input" autocomplete="off">
+          <button type="button" id="searchClear" class="search-clear" aria-label="Очистить">×</button>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" id="favToggleBtn" class="tool-btn">★ <span id="favCountSpan">0</span></button>
+          <button type="button" id="expandAllBtn" class="tool-btn">Развернуть все</button>
+          <button type="button" id="collapseAllBtn" class="tool-btn">Свернуть все</button>
+          <button type="button" id="resetBtn" class="tool-btn reset-btn" style="display:none;">Сбросить</button>
+        </div>
+      </div>
+      <div class="quick-chips-row" id="quickChipsRow"></div>
+      <div class="roles-section">
+        <div class="roles-label"><span id="rolesHeading">Лауазым бойынша сүзгі / Фильтр по должности</span></div>
+        <div class="roles-chips" id="rolesChips"></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="layout">
+    <aside class="sidebar" aria-label="Оглавление разделов">
+      <div class="sidebar-head"><span id="tocHeading">Бөлімдер / Разделы</span><span>I–XXIV</span></div>
+      <ul class="toc-list" id="tocList"></ul>
+    </aside>
+    <section class="content-area">
+      <div class="results-bar" id="resultsBar"></div>
+      <div id="blocksContainer"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><span class="footer-brand">SkAi</span> • База НПА организаций образования РК • Прямые ссылки на официальную ИПС «Әділет» (adilet.zan.kz)</div>
+      <button type="button" id="backToTop" class="top-btn">↑ Наверх / Жоғарыға</button>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+const ROLES = [{"id":"director","kaz":"Мектеп директоры","rus":"Директор","shortKaz":"Мектеп директоры","shortRus":"Директор"},{"id":"zam_ur","kaz":"Оқу ісі жөніндегі орынбасар (ОІЖО)","rus":"Зам. директора по УР","shortKaz":"ОІЖО (оқу ісі)","shortRus":"Зам. по УР"},{"id":"zam_vr","kaz":"Тәрбие ісі жөніндегі орынбасар (ТІЖО)","rus":"Зам. директора по ВР","shortKaz":"ТІЖО (тәрбие)","shortRus":"Зам. по ВР"},{"id":"zam_nmr","kaz":"ҒӘЖ және дарынды балалар жөніндегі орынбасар","rus":"Зам. директора по НМР и одарённым детям","shortKaz":"ҒӘЖ / дарындылар","shortRus":"Зам. по НМР / одарённые"},{"id":"zam_it","kaz":"Ақпараттандыру жөніндегі орынбасар","rus":"Зам. директора по информатизации","shortKaz":"Ақпараттандыру","shortRus":"Зам. по информатизации"},{"id":"psych_soc","kaz":"Педагог-психолог және әлеуметтік педагог","rus":"Педагог-психолог и соцпедагог","shortKaz":"Психолог / әлеумет.","shortRus":"Психолог и соцпедагог"},{"id":"zam_ahch","kaz":"Шаруашылық ісі жөніндегі орынбасар","rus":"Зам. по АХЧ","shortKaz":"Шаруашылық (АХЧ)","shortRus":"Зам. по АХЧ"},{"id":"deloproizv","kaz":"Іс жүргізуші және кадр қызметі","rus":"Делопроизводитель и кадры","shortKaz":"Іс жүргізу / кадр","shortRus":"Делопроизводство и кадры"},{"id":"librarian","kaz":"Кітапханашы","rus":"Библиотекарь","shortKaz":"Кітапханашы","shortRus":"Библиотекарь"},{"id":"preschool","kaz":"Мектепке дейінгі оқыту (шағын орталық)","rus":"Дошкольное обучение (мини-центр)","shortKaz":"Шағын орталық","shortRus":"Дошкольное (мини-центр)"}];
+const BLOCKS = [{"idx":1,"roman":"I","kazTitle":"Конституция, кодекстер және негізгі заңдар","rusTitle":"Конституция, кодексы и основополагающие законы","roles":["director","zam_ur","zam_vr","psych_soc","zam_it","deloproizv"],"items":[{"n":1,"docId":"K2600000000","kazTitle":"Қазақстан Республикасының Конституциясы (15.03.2026 республикалық референдум)","kazReq":"","rusTitle":"Конституция Республики Казахстан (референдум 15.03.2026)","rusReq":"","kazUrl":"https://adilet.zan.kz/kaz/docs/K2600000000","rusUrl":"https://adilet.zan.kz/rus/docs/K2600000000"},{"n":2,"docId":"Z1900000293","kazTitle":"Педагог мәртебесі туралы","kazReq":"27.12.2019 № 293-VI Заң","rusTitle":"О статусе педагога","rusReq":"Закон от 27.12.2019 № 293-VI","kazUrl":"https://adilet.zan.kz/kaz/docs/Z1900000293","rusUrl":"https://adilet.zan.kz/rus/docs/Z1900000293","noteKz":"Педагогтің ар-намысы мен қадір-қасиетін қорғау, өзіне тән емес функцияларға тартуға және артық есептілікке тыйым салу, мұғалімді құрметтемеуге қарсы шаралар.","noteRu":"Защита чести, достоинства и деловой репутации педагога, запрет привлечения к несвойственным функциям и избыточной отчётности, защита от неуважения к учителю.","keywords":"неуважение к учителю оскорбление педагога защита чести достоинства учителя статус педагога права учителя мұғалімді құрметтемеу педагог мәртебесі"},{"n":3,"docId":"K1500000414","kazTitle":"ҚР Еңбек кодексі, 23.11.2015 № 414-V","kazReq":"","rusTitle":"Трудовой кодекс РК от 23.11.2015 № 414-V","rusReq":"","kazUrl":"https://adilet.zan.kz/kaz/docs/K1500000414","rusUrl":"https://adilet.zan.kz/rus/docs/K1500000414"},{"n":4,"docId":"Z970000151_","kazTitle":"Қазақстан Республикасындағы тіл туралы","kazReq":"11.07.1997 № 151 Заң","rusTitle":"О языках в Республике Казахстан","rusReq":"Закон от 11.07.1997 № 151","kazUrl":"https://adilet.zan.kz/kaz/docs/Z970000151_","rusUrl":"https://adilet.zan.kz/rus/docs/Z970000151_"},{"n":5,"docId":"Z1600000480","kazTitle":"Құқықтық актілер туралы","kazReq":"06.04.2016 № 480-V Заң","rusTitle":"О правовых актах","rusReq":"Закон от 06.04.2016 № 480-V","kazUrl":"https://adilet.zan.kz/kaz/docs/Z1600000480","rusUrl":"https://adilet.zan.kz/rus/docs/Z1600000480"},{"n":6,"docId":"Z1100000413","kazTitle":"Мемлекеттік мүлік туралы","kazReq":"01.03.2011 № 413-IV Заң","rusTitle":"О государственном имуществе","rusReq":"Закон от 01.03.2011 № 413-IV","kazUrl":"https://adilet.zan.kz/kaz/docs/Z1100000413","rusUrl":"https://adilet.zan.kz/rus/docs/Z1100000413"},{"n":7,"docId":"K2500000171","kazTitle":"ҚР Бюджет кодексі, 15.03.2025 № 171-VIII","kazReq":"","rusTitle":"Бюджетный кодекс РК от 15.03.2025 № 171-VIII","rusReq":"","kazUrl":"https://adilet.zan.kz/kaz/docs/K2500000171","rusUrl":"https://adilet.zan.kz/rus/docs/K2500000171"},{"n":8,"docId":"K2000000360","kazTitle":"Халық денсаулығы және денсаулық сақтау жүйесі туралы","kazReq":"07.07.2020 № 360-VI Кодекс","rusTitle":"О здоровье народа и системе здравоохранения","rusReq":"Кодекс от 07.07.2020 № 360-VI","kazUrl":"https://adilet.zan.kz/kaz/docs/K2000000360","rusUrl":"https://adilet.zan.kz/rus/docs/K2000000360"},{"n":9,"docId":"K2600000255","kazTitle":"ҚР Цифрлық кодексі, 09.01.2026 № 255-VIII","kazReq":"","rusTitle":"Цифровой кодекс РК от 09.01.2026 № 255-VIII","rusReq":"","kazUrl":"https://adilet.zan.kz/kaz/docs/K2600000255","rusUrl":"https://adilet.zan.kz/rus/docs/K2600000255"},{"n":10,"docId":"K940001000_","kazTitle":"ҚР Азаматтық кодексі (Жалпы бөлім), 27.12.1994","kazReq":"","rusTitle":"Гражданский кодекс РК (Общая часть) от 27.12.1994","rusReq":"","kazUrl":"https://adilet.zan.kz/kaz/docs/K940001000_","rusUrl":"https://adilet.zan.kz/rus/docs/K940001000_"},{"n":11,"docId":"K990000409_","kazTitle":"ҚР Азаматтық кодексі (Ерекше бөлім), 01.07.1999 № 409-I","kazReq":"","rusTitle":"Гражданский кодекс РК (Особенная часть) от 01.07.1999 № 409-I","rusReq":"","kazUrl":"https://adilet.zan.kz/kaz/docs/K990000409_","rusUrl":"https://adilet.zan.kz/rus/docs/K990000409_"},{"n":12,"docId":"K2300000224","kazTitle":"ҚР Әлеуметтік кодексі, 20.04.2023 № 224-VII","kazReq":"","rusTitle":"Социальный кодекс РК от 20.04.2023 № 224-VII","rusReq":"","kazUrl":"https://adilet.zan.kz/kaz/docs/K2300000224","rusUrl":"https://adilet.zan.kz/rus/docs/K2300000224"},{"n":13,"docId":"K1500000375","kazTitle":"ҚР Кәсіпкерлік кодексі, 29.10.2015 № 375-V","kazReq":"","rusTitle":"Предпринимательский кодекс РК от 29.10.2015 № 375-V","rusReq":"","kazUrl":"https://adilet.zan.kz/kaz/docs/K1500000375","rusUrl":"https://adilet.zan.kz/rus/docs/K1500000375"},{"n":14,"docId":"K1400000235","kazTitle":"ҚР Әкімшілік құқық бұзушылық туралы кодексі, 05.07.2014 № 235-V","kazReq":"","rusTitle":"Кодекс РК об административных правонарушениях от 05.07.2014 № 235-V","rusReq":"","kazUrl":"https://adilet.zan.kz/kaz/docs/K1400000235","rusUrl":"https://adilet.zan.kz/rus/docs/K1400000235","noteKz":"Негізгі мектеп баптары: 442-бап (балалардың түнгі уақытта көшеде болуы: 22:00–06:00 ойын-сауық орындарында, 23:00–06:00 ата-анасыз үйден тыс жерде), 127-бап (ата-ана міндеттері), 127-2-бап (буллинг, кибербуллинг, анонимді Telegram-топтар), 409-бап 7-6–7-8-б. (педагогке құрмет көрсетпеу), 73-3-бап (желіде жала жабу), 147-1-бап (мүлікті бүлдіру), 434, 435-баптар (ұсақ бұзақылық), 440, 441-баптар (алкоголь, темекі).","noteRu":"Ключевые школьные статьи: ст. 442 (дети на улице в ночное время: 22:00–06:00 в развлекательных заведениях, 23:00–06:00 вне жилища без сопровождения), ст. 127 (обязанности родителей), ст. 127-2 (буллинг, кибербуллинг, анонимные Telegram-группы травли), ч. 7-6–7-8 ст. 409 (неуважение к педагогу), ст. 73-3 (клевета в сети), ст. 147-1 (порча имущества), ст. 434, 435 (мелкое хулиганство), ст. 440, 441 (алкоголь, курение).","keywords":"коап до скольки можно детям на улице в вечернее время ночное время комендантский час 22:00 23:00 балалар түнгі уақытта көшеде коменданттық сағат буллинг кибербуллинг травля телеграм группы telegram канал анонимные группы неуважение к учителю оскорбление педагога мұғалімді құрметтемеу клевета в сети порча имущества мелкое хулиганство курение алкоголь обязанности родителей штраф 442 127 127-2 409 73-3 147-1 434 435 440 441"},{"n":15,"docId":"K1400000226","kazTitle":"Қазақстан Республикасының Қылмыстық кодексі","kazReq":"2014 жылғы 3 шілдедегі № 226-V ҚРЗ","rusTitle":"Уголовный кодекс Республики Казахстан","rusReq":"Кодекс РК от 03.07.2014 № 226-V","kazUrl":"https://adilet.zan.kz/kaz/docs/K1400000226","rusUrl":"https://adilet.zan.kz/rus/docs/K1400000226","noteKz":"Негізгі мектеп баптары: 15-бап (жауаптылық жасы 14/16 жас), 108-1, 109-1-баптар (ұрып-соғу, төбелес), 131-бап 2-б. (желіде қорлау), 147-бап (рұқсатсыз фото, видео және жеке хат-хабар тарату), 194-бап (қорқытып алу), 205-бап (аккаунт бұзу), 232-1-бап (дропперлік), 273-бап (жалған терроризм хабарламасы), 301-1-бап (вейптер).","noteRu":"Ключевые школьные статьи: ст. 15 (возраст 14/16 лет), ст. 108-1, 109-1 (побои и лёгкий вред здоровью, драки), ст. 131 ч. 2 (оскорбление в сети), ст. 147 (съёмка/слив фото, видео и личных переписок без согласия), ст. 194 (вымогательство), ст. 205 (взлом аккаунтов), ст. 232-1 (дропперство), ст. 273 (ложное минирование), ст. 301-1 (вейпы).","keywords":"ук рк уголовный кодекс драка побои легкий вред здоровью слив фото видео переписок без согласия фейк оскорбление в сети взлом аккаунта дропперство банковская карта ложное минирование вейпы вымогательство возраст ответственности 14 16 лет төбелес ұрып-соғу фото тарату вейп аккаунт бұзу 15 108-1 109-1 131 147 194 205 232-1 273 301-1"},{"n":16,"docId":"K1100000518","kazTitle":"Неке (ерлі-зайыптылық) және отбасы туралы","kazReq":"26.12.2011 № 518-IV Кодекс","rusTitle":"О браке (супружестве) и семье","rusReq":"Кодекс от 26.12.2011 № 518-IV","kazUrl":"https://adilet.zan.kz/kaz/docs/K1100000518","rusUrl":"https://adilet.zan.kz/rus/docs/K1100000518","noteKz":"Ата-аналардың балаларды тәрбиелеу, оқыту және асырау жөніндегі құқықтары мен міндеттері, кәмелетке толмағандардың заңды өкілдігі.","noteRu":"Права и обязанности родителей по воспитанию, обучению и содержанию детей, законное представительство несовершеннолетних, родительские права.","keywords":"брак семья родители обязанности родителей воспитание детей опека алименты ата-ана міндеттері неке отбасы"},{"n":17,"docId":"Z010000142_","kazTitle":"Коммерциялық емес ұйымдар туралы","kazReq":"16.01.2001 № 142-II Заң","rusTitle":"О некоммерческих организациях","rusReq":"Закон от 16.01.2001 № 142-II","kazUrl":"https://adilet.zan.kz/kaz/docs/Z010000142_","rusUrl":"https://adilet.zan.kz/rus/docs/Z010000142_"},{"n":18,"docId":"Z070000319_","kazTitle":"Білім туралы","kazReq":"ҚР 2007 жылғы 27 шілдедегі № 319-III Заңы","rusTitle":"Об образовании","rusReq":"Закон РК от 27.07.2007 № 319-III","kazUrl":"https://adilet.zan.kz/kaz/docs/Z070000319_","rusUrl":"https://adilet.zan.kz/rus/docs/Z070000319_"},{"n":19,"docId":"Z020000345_","kazTitle":"Қазақстан Республикасындағы баланың құқықтары туралы","kazReq":"ҚР 2002 жылғы 8 тамыздағы № 345-II Заңы","rusTitle":"О правах ребенка в Республике Казахстан","rusReq":"Закон РК от 08.08.2002 № 345-II","kazUrl":"https://adilet.zan.kz/kaz/docs/Z020000345_","rusUrl":"https://adilet.zan.kz/rus/docs/Z020000345_","noteKz":"Баланың қауіпсіздікке, зорлық-зомбылықтан, буллингтен және зиянды ақпараттан қорғалу құқығы; ата-аналардың балалардың, соның ішінде түнгі уақыттағы қауіпсіздігін қамтамасыз ету міндеттері.","noteRu":"Гарантии прав ребёнка на безопасность, защиту от насилия, травли (буллинга) и вредной информации; обязанности родителей по обеспечению безопасности детей, в т. ч. в ночное время.","keywords":"права ребенка защита детей насилие буллинг травля ночное время до скольки детям на улице вечернее время безопасность детей бала құқықтары қорғау түнгі уақыт"},{"n":20,"docId":"Z1400000202","kazTitle":"Рұқсаттар және хабарламалар туралы","kazReq":"ҚР 2014 жылғы 16 мамырдағы № 202-V Заңы","rusTitle":"О разрешениях и уведомлениях","rusReq":"Закон РК от 16.05.2014 № 202-V","kazUrl":"https://adilet.zan.kz/kaz/docs/Z1400000202","rusUrl":"https://adilet.zan.kz/rus/docs/Z1400000202"},{"n":21,"docId":"K2000000350","kazTitle":"Қазақстан Республикасының Әкімшілік рәсімдік-процестік кодексі","kazReq":"ҚР 2020 жылғы 29 маусымдағы № 350-VI Кодексі","rusTitle":"Административный процедурно-процессуальный кодекс Республики Казахстан","rusReq":"Кодекс РК от 29.06.2020 № 350-VI","kazUrl":"https://adilet.zan.kz/kaz/docs/K2000000350","rusUrl":"https://adilet.zan.kz/rus/docs/K2000000350"}]},{"idx":2,"roman":"II","kazTitle":"Ұйымдастыру-басқару қызметі","rusTitle":"Организационно-управленческая деятельность","roles":["director","zam_ur","zam_nmr"],"items":[{"n":22,"docId":"V2400034996","kazTitle":"Білім беру ұйымдарының ішкі тәртіптемесінің үлгілік қағидалары","kazReq":"28.08.2024 № 227 бұйрық","rusTitle":"Типовые правила внутреннего распорядка организаций образования","rusReq":"Приказ от 28.08.2024 № 227","kazUrl":"https://adilet.zan.kz/kaz/docs/V2400034996","rusUrl":"https://adilet.zan.kz/rus/docs/V2400034996","keywords":"одаренные одарённые олимпиады конкурсы дарынды балалар"},{"n":23,"docId":"V080005229_","kazTitle":"Педагогикалық кеңес қызметінің үлгілік қағидалары","kazReq":"16.05.2008 № 272 бұйрық","rusTitle":"Типовые правила деятельности педагогического совета","rusReq":"Приказ от 16.05.2008 № 272","kazUrl":"https://adilet.zan.kz/kaz/docs/V080005229_","rusUrl":"https://adilet.zan.kz/rus/docs/V080005229_"},{"n":24,"docId":"V1300008390","kazTitle":"Білім беру ұйымдары түрлерінің номенклатурасы","kazReq":"22.02.2013 № 50 бұйрық","rusTitle":"Номенклатура видов организаций образования","rusReq":"Приказ от 22.02.2013 № 50","kazUrl":"https://adilet.zan.kz/kaz/docs/V1300008390","rusUrl":"https://adilet.zan.kz/rus/docs/V1300008390"},{"n":25,"docId":"V2200029329","kazTitle":"Білім беру ұйымдары қызметінің үлгілік қағидалары (мектеп және шағын орталық)","kazReq":"ҚР Оқу-ағарту министрінің 2022 жылғы 31 тамыздағы № 385 бұйрығы","rusTitle":"Типовые правила деятельности организаций образования (школа и мини-центр)","rusReq":"Приказ МП РК от 31.08.2022 № 385","kazUrl":"https://adilet.zan.kz/kaz/docs/V2200029329","rusUrl":"https://adilet.zan.kz/rus/docs/V2200029329"},{"n":26,"docId":"V2200030721","kazTitle":"Білім беру қызметіне қойылатын біліктілік талаптары және оларды растайтын құжаттар тізбесі","kazReq":"ҚР Оқу-ағарту министрінің 2022 жылғы 24 қарашадағы № 473 бұйрығы","rusTitle":"Квалификационные требования к образовательной деятельности и перечень подтверждающих документов","rusReq":"Приказ МП РК от 24.11.2022 № 473","kazUrl":"https://adilet.zan.kz/kaz/docs/V2200030721","rusUrl":"https://adilet.zan.kz/rus/docs/V2200030721"},{"n":27,"docId":"V2000020317","kazTitle":"Педагогтер жүргізуге міндетті құжаттардың тізбесі және олардың нысандары","kazReq":"ҚР Білім және ғылым министрінің 2020 жылғы 6 сәуірдегі № 130 бұйрығы","rusTitle":"Перечень обязательных документов педагогов и их формы","rusReq":"Приказ МОН РК от 06.04.2020 № 130","kazUrl":"https://adilet.zan.kz/kaz/docs/V2000020317","rusUrl":"https://adilet.zan.kz/rus/docs/V2000020317"},{"n":28,"docId":"V1700015584","kazTitle":"Қамқоршылық кеңестің жұмысын ұйымдастырудың және оны сайлау тәртібінің үлгілік қағидалары","kazReq":"ҚР Білім және ғылым министрінің 2017 жылғы 27 шілдедегі № 355 бұйрығы","rusTitle":"Типовые правила организации работы Попечительского совета и порядок его избрания","rusReq":"Приказ МОН РК от 27.07.2017 № 355","kazUrl":"https://adilet.zan.kz/kaz/docs/V1700015584","rusUrl":"https://adilet.zan.kz/rus/docs/V1700015584"},{"n":29,"docId":"V2300033285","kazTitle":"Оқу-әдістемелік және ғылыми-әдістемелік жұмысты ұйымдастыру және жүзеге асыру қағидалары","kazReq":"ҚР Оқу-ағарту министрінің 2023 жылғы 10 тамыздағы № 253 бұйрығы","rusTitle":"Правила организации и осуществления учебно-методической и научно-методической работы","rusReq":"Приказ МП РК от 10.08.2023 № 253","kazUrl":"https://adilet.zan.kz/kaz/docs/V2300033285","rusUrl":"https://adilet.zan.kz/rus/docs/V2300033285"},{"n":30,"docId":"V2000020619","kazTitle":"Педагогикалық әдептің кейбір мәселелері туралы","kazReq":"ҚР Білім және ғылым министрінің 2020 жылғы 11 мамырдағы № 190 бұйрығы","rusTitle":"О некоторых вопросах педагогической этики","rusReq":"Приказ МОН РК от 11.05.2020 № 190","kazUrl":"https://adilet.zan.kz/kaz/docs/V2000020619","rusUrl":"https://adilet.zan.kz/rus/docs/V2000020619"}]},{"idx":3,"roman":"III","kazTitle":"Оқу процесін ұйымдастыру","rusTitle":"Организация учебного процесса","roles":["zam_ur","zam_nmr","zam_it"],"items":[{"n":31,"docId":"V1600013227","kazTitle":"Білім беру қызметтерін көрсету шарттарының үлгілік нысандары","kazReq":"28.01.2016 № 93 бұйрық","rusTitle":"Типовые формы договоров оказания образовательных услуг","rusReq":"Приказ от 28.01.2016 № 93","kazUrl":"https://adilet.zan.kz/kaz/docs/V1600013227","rusUrl":"https://adilet.zan.kz/rus/docs/V1600013227"},{"n":32,"docId":"V2300033682","kazTitle":"Қашықтан оқытуды ұйымдастыру қағидалары","kazReq":"27.11.2023 № 349 бұйрық","rusTitle":"Правила организации дистанционного обучения","rusReq":"Приказ от 27.11.2023 № 349","kazUrl":"https://adilet.zan.kz/kaz/docs/V2300033682","rusUrl":"https://adilet.zan.kz/rus/docs/V2300033682"},{"n":33,"docId":"G26HP000213","kazTitle":"2026–2027 оқу жылының басталу, аяқталу және қорытынды аттестаттау мерзімдері","kazReq":"29.07.2026 № 213-НҚ бұйрық","rusTitle":"Сроки начала и завершения 2026–2027 учебного года и итоговой аттестации","rusReq":"Приказ от 29.07.2026 № 213-НҚ","kazUrl":"https://adilet.zan.kz/kaz/docs/G26HP000213","rusUrl":"https://adilet.zan.kz/rus/docs/G26HP000213"},{"n":34,"docId":"V2200029031","kazTitle":"Білім берудің мемлекеттік жалпыға міндетті стандарттары (МЖМБС)","kazReq":"ҚР Оқу-ағарту министрінің 2022 жылғы 3 тамыздағы № 348 бұйрығы","rusTitle":"Государственные общеобязательные стандарты образования (ГОСО)","rusReq":"Приказ МП РК от 03.08.2022 № 348","kazUrl":"https://adilet.zan.kz/kaz/docs/V2200029031","rusUrl":"https://adilet.zan.kz/rus/docs/V2200029031"},{"n":35,"docId":"V1200008170","kazTitle":"Бастауыш, негізгі орта және жалпы орта білім берудің үлгілік оқу жоспарлары","kazReq":"ҚР Білім және ғылым министрінің 2012 жылғы 8 қарашадағы № 500 бұйрығы","rusTitle":"Типовые учебные планы начального, основного среднего и общего среднего образования","rusReq":"Приказ МОН РК от 08.11.2012 № 500","kazUrl":"https://adilet.zan.kz/kaz/docs/V1200008170","rusUrl":"https://adilet.zan.kz/rus/docs/V1200008170"},{"n":36,"docId":"V2200029767","kazTitle":"Жалпы білім беретін пәндер мен таңдау курстары бойынша үлгілік оқу бағдарламалары","kazReq":"ҚР Оқу-ағарту министрінің 2022 жылғы 16 қыркүйектегі № 399 бұйрығы","rusTitle":"Типовые учебные программы по общеобразовательным предметам и курсам по выбору","rusReq":"Приказ МП РК от 16.09.2022 № 399","kazUrl":"https://adilet.zan.kz/kaz/docs/V2200029767","rusUrl":"https://adilet.zan.kz/rus/docs/V2200029767"},{"n":37,"docId":"V1800017553","kazTitle":"Орта білім беру ұйымдарына оқуға қабылдаудың үлгілік қағидалары","kazReq":"ҚР Білім және ғылым министрінің 2018 жылғы 12 қазандағы № 564 бұйрығы","rusTitle":"Типовые правила приема на обучение в организации среднего образования","rusReq":"Приказ МОН РК от 12.10.2018 № 564","kazUrl":"https://adilet.zan.kz/kaz/docs/V1800017553","rusUrl":"https://adilet.zan.kz/rus/docs/V1800017553","keywords":"одаренные одарённые олимпиады конкурсы дарынды балалар"},{"n":38,"docId":"V1700015514","kazTitle":"Орта білім алғанға дейін мектепке дейінгі және мектеп жасындағы балаларды есепке алу қағидалары","kazReq":"ҚР Білім және ғылым министрінің міндетін атқарушының 2017 жылғы 11 шілдедегі № 324 бұйрығы","rusTitle":"Правила учета детей дошкольного и школьного возраста до получения среднего образования","rusReq":"Приказ и.о. МОН РК от 11.07.2017 № 324","kazUrl":"https://adilet.zan.kz/kaz/docs/V1700015514","rusUrl":"https://adilet.zan.kz/rus/docs/V1700015514"},{"n":39,"docId":"V1500010348","kazTitle":"Білім туралы құжаттардың түрлері мен нысандары, оларды есепке алу және беру қағидалары","kazReq":"ҚР Білім және ғылым министрінің 2015 жылғы 28 қаңтардағы № 39 бұйрығы","rusTitle":"Виды и формы документов об образовании, правила их учета и выдачи","rusReq":"Приказ МОН РК от 28.01.2015 № 39","kazUrl":"https://adilet.zan.kz/kaz/docs/V1500010348","rusUrl":"https://adilet.zan.kz/rus/docs/V1500010348"}]},{"idx":4,"roman":"IV","kazTitle":"Білім сапасы, аттестаттау және мониторинг","rusTitle":"Качество образования, аттестация и мониторинг","roles":["zam_ur","zam_nmr","zam_it"],"items":[{"n":40,"docId":"V2200031053","kazTitle":"Білім беру ұйымдарын бағалау өлшемшарттары","kazReq":"05.12.2022 № 486 бұйрық","rusTitle":"Критерии оценки организаций образования","rusReq":"Приказ от 05.12.2022 № 486","kazUrl":"https://adilet.zan.kz/kaz/docs/V2200031053","rusUrl":"https://adilet.zan.kz/rus/docs/V2200031053","keywords":"одаренные одарённые олимпиады конкурсы дарынды балалар"},{"n":41,"docId":"V1700015173","kazTitle":"Ұлттық бірыңғай тестілеуді өткізу қағидалары","kazReq":"02.05.2017 № 204 бұйрық","rusTitle":"Правила проведения ЕНТ","rusReq":"Приказ от 02.05.2017 № 204","kazUrl":"https://adilet.zan.kz/kaz/docs/V1700015173","rusUrl":"https://adilet.zan.kz/rus/docs/V1700015173"},{"n":42,"docId":"V080005191_","kazTitle":"Ағымдық бақылаудың, аралық және қорытынды аттестаттаудың үлгілік қағидалары","kazReq":"ҚР Білім және ғылым министрінің 2008 жылғы 18 наурыздағы № 125 бұйрығы","rusTitle":"Типовые правила текущего контроля, промежуточной и итоговой аттестации","rusReq":"Приказ МОН РК от 18.03.2008 № 125","kazUrl":"https://adilet.zan.kz/kaz/docs/V080005191_","rusUrl":"https://adilet.zan.kz/rus/docs/V080005191_"},{"n":43,"docId":"V2100022711","kazTitle":"Білім алушылардың білім жетістіктеріне мониторинг жүргізу қағидалары (ББЖМ)","kazReq":"ҚР Білім және ғылым министрінің 2021 жылғы 5 мамырдағы № 204 бұйрығы","rusTitle":"Правила проведения мониторинга образовательных достижений обучающихся (МОДО)","rusReq":"Приказ МОН РК от 05.05.2021 № 204","kazUrl":"https://adilet.zan.kz/kaz/docs/V2100022711","rusUrl":"https://adilet.zan.kz/rus/docs/V2100022711"}]},{"idx":5,"roman":"V","kazTitle":"Кадрлық жұмыс және еңбек қатынастары","rusTitle":"Кадровая работа и трудовые отношения","roles":["director","deloproizv","zam_nmr"],"items":[{"n":44,"docId":"V2500035900","kazTitle":"Мемлекеттік білім беру ұйымдарының басшылары мен педагогтерін лауазымға тағайындау және лауазымнан босату қағидалары","kazReq":"31.03.2025 № 57/96 бірлескен бұйрық","rusTitle":"Правила назначения и освобождения от должностей руководителей и педагогов государственных организаций образования","rusReq":"Совместный приказ от 31.03.2025 № 57/96","kazUrl":"https://adilet.zan.kz/kaz/docs/V2500035900","rusUrl":"https://adilet.zan.kz/rus/docs/V2500035900","keywords":"одаренные одарённые олимпиады конкурсы дарынды балалар"},{"n":45,"docId":"V2000020400","kazTitle":"Педагог лауазымдарының тізбесі","kazReq":"15.04.2020 № 145 бұйрық","rusTitle":"Перечень должностей педагогов","rusReq":"Приказ от 15.04.2020 № 145","kazUrl":"https://adilet.zan.kz/kaz/docs/V2000020400","rusUrl":"https://adilet.zan.kz/rus/docs/V2000020400","keywords":"одаренные одарённые олимпиады конкурсы дарынды балалар"},{"n":46,"docId":"V2000020449","kazTitle":"Педагогтің жұмыс уақыты мен демалыс уақыты режимінің қағидалары","kazReq":"21.04.2020 № 153 бұйрық","rusTitle":"Правила режима рабочего времени и времени отдыха педагога","rusReq":"Приказ от 21.04.2020 № 153","kazUrl":"https://adilet.zan.kz/kaz/docs/V2000020449","rusUrl":"https://adilet.zan.kz/rus/docs/V2000020449"},{"n":47,"docId":"V1600013420","kazTitle":"Педагогтердің біліктілігін арттыру курстарын ұйымдастыру және өткізу, курстан кейінгі қолдау қағидалары","kazReq":"28.01.2016 № 95 бұйрық","rusTitle":"Правила организации и проведения курсов повышения квалификации педагогов и посткурсового сопровождения","rusReq":"Приказ от 28.01.2016 № 95","kazUrl":"https://adilet.zan.kz/kaz/docs/V1600013420","rusUrl":"https://adilet.zan.kz/rus/docs/V1600013420"},{"n":48,"docId":"V2000021173","kazTitle":"Еңбек шарттарын есепке алудың бірыңғай жүйесінде еңбек шарты туралы мәліметтерді ұсыну және алу қағидалары","kazReq":"03.09.2020 № 353 бұйрық","rusTitle":"Правила представления и получения сведений о трудовом договоре в ЕСУТД","rusReq":"Приказ от 03.09.2020 № 353","kazUrl":"https://adilet.zan.kz/kaz/docs/V2000021173","rusUrl":"https://adilet.zan.kz/rus/docs/V2000021173"},{"n":49,"docId":"V2100025128","kazTitle":"Мемлекеттік білім беру ұйымдарының бірінші басшыларын ротациялау қағидалары","kazReq":"11.11.2021 № 559 бұйрық","rusTitle":"Правила ротации первых руководителей государственных организаций образования","rusReq":"Приказ № 559 от 11.11.2021","kazUrl":"https://adilet.zan.kz/kaz/docs/V2100025128","rusUrl":"https://adilet.zan.kz/rus/docs/V2100025128","keywords":"одаренные одарённые олимпиады конкурсы дарынды балалар"},{"n":50,"docId":"G25HP000031","kazTitle":"Білім беру ұйымдарының педагогтеріне арналған кәсіптік стандарттар","kazReq":"24.02.2025 № 31 бұйрық","rusTitle":"Профессиональные стандарты для педагогов организаций образования","rusReq":"Приказ от 24.02.2025 № 31","kazUrl":"https://adilet.zan.kz/kaz/docs/G25HP000031","rusUrl":"https://adilet.zan.kz/rus/docs/G25HP000031","keywords":"одаренные одарённые олимпиады конкурсы дарынды балалар"},{"n":51,"docId":"V090005750_","kazTitle":"Педагог лауазымдарының үлгілік біліктілік сипаттамалары","kazReq":"ҚР Білім және ғылым министрінің 2009 жылғы 13 шілдедегі № 338 бұйрығы","rusTitle":"Типовые квалификационные характеристики должностей педагогов","rusReq":"Приказ МОН РК от 13.07.2009 № 338","kazUrl":"https://adilet.zan.kz/kaz/docs/V090005750_","rusUrl":"https://adilet.zan.kz/rus/docs/V090005750_","keywords":"одаренные одарённые олимпиады конкурсы дарынды балалар"},{"n":52,"docId":"V1600013317","kazTitle":"Педагогтерді аттестаттаудан өткізу қағидалары мен шарттары","kazReq":"ҚР Білім және ғылым министрінің 2016 жылғы 27 қаңтардағы № 83 бұйрығы","rusTitle":"Правила и условия проведения аттестации педагогов","rusReq":"Приказ МОН РК от 27.01.2016 № 83","kazUrl":"https://adilet.zan.kz/kaz/docs/V1600013317","rusUrl":"https://adilet.zan.kz/rus/docs/V1600013317"}]},{"idx":6,"roman":"VI","kazTitle":"Тарификация, еңбекақы төлеу және штаттық нормативтер","rusTitle":"Тарификация, оплата труда и штатные нормативы","roles":["director","zam_ur","deloproizv"],"items":[{"n":53,"docId":"P1500001193","kazTitle":"Азаматтық қызметшілердің және бюджет қаражаты есебінен ұсталатын ұйымдар қызметкерлерінің еңбегіне ақы төлеу жүйесі","kazReq":"31.12.2015 № 1193 қаулы","rusTitle":"Система оплаты труда гражданских служащих и работников бюджетных организаций","rusReq":"Постановление от 31.12.2015 № 1193","kazUrl":"https://adilet.zan.kz/kaz/docs/P1500001193","rusUrl":"https://adilet.zan.kz/rus/docs/P1500001193","noteKz":"Директор мен оқу ісі жөніндегі орынбасарға: лауазымдық жалақылар, қосымша ақылар, үстемеақылар және тарифтеу негізі.","noteRu":"Для директора, завуча и кадров: базовые должностные оклады, доплаты за категорию, классное руководство, проверку тетрадей и условия оплаты труда.","keywords":"тарификация табель учета рабочего времени зарплата педагогов оплата труда доплаты нагрузка завуч директор 1193 еңбекақы жалақы табель тарификация"},{"n":54,"docId":"V2000020622","kazTitle":"Мемлекеттік ұйымдар педагогтерінің жалақысын есептеу қағидалары","kazReq":"11.05.2020 № 191 бұйрық","rusTitle":"Правила исчисления заработной платы педагогов государственных организаций","rusReq":"Приказ от 11.05.2020 № 191","kazUrl":"https://adilet.zan.kz/kaz/docs/V2000020622","rusUrl":"https://adilet.zan.kz/rus/docs/V2000020622","noteKz":"Педагогтердің оқу жүктемесін, сағаттарын, табель мен тарификациясын есептеу қағидалары.","noteRu":"Правила расчёта учебной нагрузки, тарификационных списков, табеля учёта рабочего времени и заработной платы педагогов.","keywords":"тарификация табель учета рабочего времени зарплата педагогов нагрузка часы завуч 191 еңбекақы жалақы табель тарификация оқу жүктемесі"},{"n":55,"docId":"V2300033166","kazTitle":"Мемлекеттік білім беру ұйымдары қызметкерлерінің үлгі штаттары","kazReq":"ҚР Оқу-ағарту министрінің міндетін атқарушының 2023 жылғы 21 шілдедегі № 224 бұйрығы","rusTitle":"Типовые штаты работников государственных организаций образования","rusReq":"Приказ и.о. МП РК от 21.07.2023 № 224","kazUrl":"https://adilet.zan.kz/kaz/docs/V2300033166","rusUrl":"https://adilet.zan.kz/rus/docs/V2300033166","noteKz":"Мектеп қызметкерлерінің үлгі штат саны мен лауазымдық нормативтері.","noteRu":"Штатные нормативы и расчёт количества ставок работников государственных школ.","keywords":"штаты штатное расписание ставки нормативы тарификация директор завуч кадры 224 үлгі штаттар штат кестесі"}]},{"idx":7,"roman":"VII","kazTitle":"Тәрбие және қосымша білім беру","rusTitle":"Воспитание и дополнительное образование","roles":["zam_vr","zam_nmr","psych_soc"],"items":[{"n":56,"docId":"V1600013085","kazTitle":"Міндетті мектеп формасына қойылатын талаптар","kazReq":"14.01.2016 № 26 бұйрық","rusTitle":"Требования к обязательной школьной форме","rusReq":"Приказ от 14.01.2016 № 26","kazUrl":"https://adilet.zan.kz/kaz/docs/V1600013085","rusUrl":"https://adilet.zan.kz/rus/docs/V1600013085"},{"n":57,"docId":"Z070000258_","kazTitle":"Қазақстан Республикасының мемлекеттік рәміздері туралы","kazReq":"04.06.2007 № 258 Конституциялық заң","rusTitle":"О государственных символах Республики Казахстан","rusReq":"Конституционный закон от 04.06.2007 № 258","kazUrl":"https://adilet.zan.kz/kaz/docs/Z070000258_","rusUrl":"https://adilet.zan.kz/rus/docs/Z070000258_"},{"n":58,"docId":"Z1600000042","kazTitle":"Волонтерлік қызмет туралы","kazReq":"30.12.2016 № 42-VI Заң","rusTitle":"О волонтерской деятельности","rusReq":"Закон от 30.12.2016 № 42-VI","kazUrl":"https://adilet.zan.kz/kaz/docs/Z1600000042","rusUrl":"https://adilet.zan.kz/rus/docs/Z1600000042"},{"n":59,"docId":"Z1500000285","kazTitle":"Мемлекеттік жастар саясаты туралы","kazReq":"09.02.2015 № 285-V Заң","rusTitle":"О государственной молодежной политике","rusReq":"Закон от 09.02.2015 № 285-V","kazUrl":"https://adilet.zan.kz/kaz/docs/Z1500000285","rusUrl":"https://adilet.zan.kz/rus/docs/Z1500000285"},{"n":60,"docId":"P2600000056","kazTitle":"2026–2030 жылдарға арналған «Қазақстан балалары» тұжырымдамасы","kazReq":"ҚР Үкіметінің 2026 жылғы 29 қаңтардағы № 56 қаулысы","rusTitle":"Концепция «Дети Казахстана» на 2026–2030 годы","rusReq":"Постановление Правительства РК от 29.01.2026 № 56","kazUrl":"https://adilet.zan.kz/kaz/docs/P2600000056","rusUrl":"https://adilet.zan.kz/rus/docs/P2600000056"},{"n":61,"docId":"P2400000910","kazTitle":"2024–2029 жылдарға арналған «Таза Қазақстан» экологиялық мәдениетті дамыту тұжырымдамасы","kazReq":"ҚР Үкіметінің 2024 жылғы 31 қазандағы № 910 қаулысы","rusTitle":"Концепция развития экологической культуры «Таза Қазақстан» на 2024–2029 годы","rusReq":"Постановление Правительства РК от 31.10.2024 № 910","kazUrl":"https://adilet.zan.kz/kaz/docs/P2400000910","rusUrl":"https://adilet.zan.kz/rus/docs/P2400000910"}]},{"idx":8,"roman":"VIII","kazTitle":"Балалардың құқықтарын қорғау және профилактика","rusTitle":"Защита прав детей и профилактика","roles":["zam_vr","psych_soc","director","zam_it"],"items":[{"n":62,"docId":"V2100022857","kazTitle":"Білім беру ұйымдарына әкелуге тыйым салынған заттар мен нәрселердің тізбесі","kazReq":"25.05.2021 № 235 бұйрық","rusTitle":"Перечень предметов и веществ, запрещенных к проносу в организации образования","rusReq":"Приказ от 25.05.2021 № 235","kazUrl":"https://adilet.zan.kz/kaz/docs/V2100022857","rusUrl":"https://adilet.zan.kz/rus/docs/V2100022857","keywords":"одаренные одарённые олимпиады конкурсы дарынды балалар"},{"n":63,"docId":"B940001400_","kazTitle":"Бала құқықтары туралы конвенцияны ратификациялау туралы","kazReq":"08.06.1994 қаулы","rusTitle":"О ратификации Конвенции о правах ребенка","rusReq":"Постановление от 08.06.1994","kazUrl":"https://adilet.zan.kz/kaz/docs/B940001400_","rusUrl":"https://adilet.zan.kz/rus/docs/B940001400_"},{"n":64,"docId":"V2600038977","kazTitle":"Баланың құқықтарын қорғау саласындағы тексеру парақтары (3-қосымша — қолданылуына қарай)","kazReq":"2026 жылғы 12 маусымдағы № 164-НҚ және 15 маусымдағы № 74 бірлескен бұйрық","rusTitle":"Проверочные листы в области защиты прав ребенка (приложение 3 — по применимости)","rusReq":"Совместный приказ от 12.06.2026 № 164-НҚ и от 15.06.2026 № 74","kazUrl":"https://adilet.zan.kz/kaz/docs/V2600038977","rusUrl":"https://adilet.zan.kz/rus/docs/V2600038977"},{"n":65,"docId":"Z2500000245","kazTitle":"Құқық бұзушылық профилактикасы туралы","kazReq":"ҚР 2025 жылғы 30 желтоқсандағы № 245-VIII Заңы","rusTitle":"О профилактике правонарушений","rusReq":"Закон РК от 30.12.2025 № 245-VIII","kazUrl":"https://adilet.zan.kz/kaz/docs/Z2500000245","rusUrl":"https://adilet.zan.kz/rus/docs/Z2500000245","noteKz":"Жаңа бірыңғай заң (2004 ж. № 591 кәмелетке толмағандар туралы заңның орнына): балалар арасындағы құқық бұзушылықтардың, қадағалаусыз және панасыз қалудың алдын алу.","noteRu":"Единый действующий закон (заменил утративший силу Закон 2004 г. № 591): профилактика правонарушений среди несовершеннолетних, безнадзорности и беспризорности, учёт и работа с полицией.","keywords":"профилактика правонарушений среди несовершеннолетних безнадзорность беспризорность учет в полиции комиссия ночное время до скольки детям на улице 591 245 кәмелетке толмағандар құқық бұзушылық алдын алу"},{"n":66,"docId":"V2600038628","kazTitle":"Ерекше назар аударуды талап ететін кәмелетке толмағандарды педагогикалық қолдау қағидалары","kazReq":"ҚР Оқу-ағарту министрінің 2026 жылғы 29 сәуірдегі № 104-НҚ бұйрығы","rusTitle":"Правила педагогического сопровождения несовершеннолетних, требующих повышенного внимания","rusReq":"Приказ МП РК от 29.04.2026 № 104-НҚ","kazUrl":"https://adilet.zan.kz/kaz/docs/V2600038628","rusUrl":"https://adilet.zan.kz/rus/docs/V2600038628"},{"n":67,"docId":"V2200031180","kazTitle":"Баланы жәбірлеудің (буллингтің) профилактикасы қағидалары","kazReq":"ҚР Оқу-ағарту министрінің 2022 жылғы 21 желтоқсандағы № 506 бұйрығы","rusTitle":"Правила профилактики травли (буллинга) ребенка","rusReq":"Приказ МП РК от 21.12.2022 № 506","kazUrl":"https://adilet.zan.kz/kaz/docs/V2200031180","rusUrl":"https://adilet.zan.kz/rus/docs/V2200031180","noteKz":"Мектепте және интернетте буллингтің (қудалаудың) алдын алу, анықтау және әрекет ету тәртібі.","noteRu":"Порядок профилактики, выявления и реагирования школы на случаи травли (буллинга) и кибербуллинга, в т. ч. в мессенджерах и Telegram-группах.","keywords":"буллинг кибербуллинг травля в школе травля в сети телеграм группы telegram канал оскорбление психолог помощь 506 буллинг алдын алу"},{"n":68,"docId":"V2600038874","kazTitle":"Зорлық-зомбылыққа, қатыгездікке, буллингке ұшыраған кәмелетке толмағандарды, сондай-ақ зорлық-зомбылық куәгерлерін анықтау және оларға көмек көрсету қағидалары","kazReq":"2026 жылғы 25 мамыр – 1 маусымдағы бірлескен бұйрық; тіркеу № 38874","rusTitle":"Правила выявления и оказания помощи несовершеннолетним, подвергшимся насилию, жестокому обращению, буллингу, а также свидетелям насилия","rusReq":"Совместный приказ от 25.05–01.06.2026; рег. № 38874","kazUrl":"https://adilet.zan.kz/kaz/docs/V2600038874","rusUrl":"https://adilet.zan.kz/rus/docs/V2600038874","noteKz":"Зорлық-зомбылыққа, қатыгездікке, буллингке ұшыраған кәмелетке толмағандарды анықтау және көмек көрсету алгоритмі.","noteRu":"Алгоритм выявления и оказания помощи несовершеннолетним, подвергшимся насилию, жестокому обращению, буллингу и кибербуллингу.","keywords":"насилие жестокое обращение буллинг кибербуллинг травля телеграм группы помощь детям алгоритм действий зорлық-зомбылық буллинг көмек"}]},{"idx":9,"roman":"IX","kazTitle":"Психологиялық-педагогикалық қолдау","rusTitle":"Психолого-педагогическое сопровождение","roles":["psych_soc","zam_vr","preschool"],"items":[{"n":69,"docId":"V2500036047","kazTitle":"Психологиялық-педагогикалық қолдау қызметінің жұмыс істеу қағидалары","kazReq":"ҚР Оқу-ағарту министрінің 2025 жылғы 29 сәуірдегі № 92 бұйрығы","rusTitle":"Правила деятельности службы психолого-педагогического сопровождения","rusReq":"Приказ МП РК от 29.04.2025 № 92","kazUrl":"https://adilet.zan.kz/kaz/docs/V2500036047","rusUrl":"https://adilet.zan.kz/rus/docs/V2500036047"},{"n":70,"docId":"V2500037482","kazTitle":"Психологиялық қолдау орталықтарының қызмет қағидалары","kazReq":"ҚР Оқу-ағарту министрінің міндетін атқарушының 2025 жылғы 24 қарашадағы № 264 бұйрығы","rusTitle":"Правила деятельности центров психологической поддержки","rusReq":"Приказ и.о. МП РК от 24.11.2025 № 264","kazUrl":"https://adilet.zan.kz/kaz/docs/V2500037482","rusUrl":"https://adilet.zan.kz/rus/docs/V2500037482"}]},{"idx":10,"roman":"X","kazTitle":"Инклюзивті білім беру","rusTitle":"Инклюзивное образование","roles":["psych_soc","zam_ur","preschool"],"items":[{"n":71,"docId":"Z020000343_","kazTitle":"Кемтар балаларды әлеуметтік және медициналық-педагогикалық түзеу арқылы қолдау туралы","kazReq":"11.07.2002 № 343-II Заң","rusTitle":"О социальной и медико-педагогической коррекционной поддержке детей с ограниченными возможностями","rusReq":"Закон от 11.07.2002 № 343-II","kazUrl":"https://adilet.zan.kz/kaz/docs/Z020000343_","rusUrl":"https://adilet.zan.kz/rus/docs/Z020000343_"},{"n":72,"docId":"Z1500000288","kazTitle":"Мүгедектердің құқықтары туралы конвенцияны ратификациялау туралы","kazReq":"20.02.2015 № 288-V Заң","rusTitle":"О ратификации Конвенции о правах инвалидов","rusReq":"Закон от 20.02.2015 № 288-V","kazUrl":"https://adilet.zan.kz/kaz/docs/Z1500000288","rusUrl":"https://adilet.zan.kz/rus/docs/Z1500000288"},{"n":73,"docId":"V2200026618","kazTitle":"Ерекше білім беру қажеттіліктерін бағалау қағидалары мен бағдарламалары","kazReq":"ҚР Білім және ғылым министрінің 2022 жылғы 12 қаңтардағы № 4 бұйрығы","rusTitle":"Правила и программы оценки особых образовательных потребностей","rusReq":"Приказ МОН РК от 12.01.2022 № 4","kazUrl":"https://adilet.zan.kz/kaz/docs/V2200026618","rusUrl":"https://adilet.zan.kz/rus/docs/V2200026618"},{"n":74,"docId":"V2500036137","kazTitle":"Мүмкіндігі шектеулі балаларды арнайы психологиялық-педагогикалық қолдау стандарты","kazReq":"ҚР Оқу-ағарту министрінің 2025 жылғы 21 мамырдағы № 117 бұйрығы","rusTitle":"Стандарт специальной психолого-педагогической поддержки детей с ограниченными возможностями","rusReq":"Приказ МП РК от 21.05.2025 № 117","kazUrl":"https://adilet.zan.kz/kaz/docs/V2500036137","rusUrl":"https://adilet.zan.kz/rus/docs/V2500036137"}]},{"idx":11,"roman":"XI","kazTitle":"Тамақтандыруды ұйымдастыру","rusTitle":"Организация питания","roles":["zam_ahch","zam_vr","director"],"items":[{"n":75,"docId":"V1800017948","kazTitle":"Білім алушыларды тамақтандыруды ұйымдастыру және балаларды тамақтандыруға арналған тауарларды сатып алу қағидалары","kazReq":"ҚР Білім және ғылым министрінің 2018 жылғы 31 қазандағы № 598 бұйрығы","rusTitle":"Правила организации питания обучающихся и приобретения товаров для питания детей","rusReq":"Приказ МОН РК от 31.10.2018 № 598","kazUrl":"https://adilet.zan.kz/kaz/docs/V1800017948","rusUrl":"https://adilet.zan.kz/rus/docs/V1800017948"},{"n":76,"docId":"V2000021857","kazTitle":"Денсаулық сақтау және білім беру ұйымдарындағы тамақтану стандарттары","kazReq":"ҚР Денсаулық сақтау министрінің 2020 жылғы 21 желтоқсандағы № ҚР ДСМ-302/2020 бұйрығы","rusTitle":"Стандарты питания в организациях здравоохранения и образования","rusReq":"Приказ МЗ РК от 21.12.2020 № ҚР ДСМ-302/2020","kazUrl":"https://adilet.zan.kz/kaz/docs/V2000021857","rusUrl":"https://adilet.zan.kz/rus/docs/V2000021857","keywords":"одаренные одарённые олимпиады конкурсы дарынды балалар"}]},{"idx":12,"roman":"XII","kazTitle":"Санитариялық-эпидемиологиялық талаптар","rusTitle":"Санитарно-эпидемиологические требования","roles":["zam_ahch","preschool","director"],"items":[{"n":77,"docId":"V2200026866","kazTitle":"Қоғамдық тамақтану объектілеріне қойылатын санитариялық-эпидемиологиялық талаптар","kazReq":"17.02.2022 № ҚР ДСМ-16 бұйрық","rusTitle":"Санитарно-эпидемиологические требования к объектам общественного питания","rusReq":"Приказ от 17.02.2022 № ҚР ДСМ-16","kazUrl":"https://adilet.zan.kz/kaz/docs/V2200026866","rusUrl":"https://adilet.zan.kz/rus/docs/V2200026866","keywords":"санпин санпины санитарные правила столовая питание общепит дсм-16 16 санитариялық талаптар асхана санпин санпины санитарные требования санитариялық талаптар"},{"n":78,"docId":"V2300032276","kazTitle":"Өндірістік бақылауға қойылатын санитариялық-эпидемиологиялық талаптар","kazReq":"07.04.2023 № 62 бұйрық","rusTitle":"Санитарные правила производственного контроля","rusReq":"Приказ от 07.04.2023 № 62","kazUrl":"https://adilet.zan.kz/kaz/docs/V2300032276","rusUrl":"https://adilet.zan.kz/rus/docs/V2300032276","keywords":"санпин санпины санитарные требования санитариялық талаптар"},{"n":79,"docId":"V2000022004","kazTitle":"Халықтың санитариялық-эпидемиологиялық саламаттылығы саласында мемлекеттік қызметтер көрсетудің кейбір мәселелері туралы","kazReq":"Тіркеу № 22004","rusTitle":"О некоторых вопросах оказания государственных услуг в сфере санитарно-эпидемиологического благополучия населения","rusReq":"Рег. № 22004","kazUrl":"https://adilet.zan.kz/kaz/docs/V2000022004","rusUrl":"https://adilet.zan.kz/rus/docs/V2000022004","keywords":"санпин санпины санитарные требования санитариялық талаптар"},{"n":80,"docId":"V2000021934","kazTitle":"Өндіріс және тұтыну қалдықтарына қойылатын санитариялық талаптар","kazReq":"25.12.2020 № ҚР ДСМ-331/2020 бұйрық","rusTitle":"Санитарные требования к отходам производства и потребления","rusReq":"Приказ от 25.12.2020 № ҚР ДСМ-331/2020","kazUrl":"https://adilet.zan.kz/kaz/docs/V2000021934","rusUrl":"https://adilet.zan.kz/rus/docs/V2000021934","keywords":"санпин санпины санитарные требования санитариялық талаптар"},{"n":81,"docId":"V2000021654","kazTitle":"Гигиеналық оқыту қағидалары","kazReq":"16.11.2020 № ҚР ДСМ-195/2020 бұйрық","rusTitle":"Правила гигиенического обучения","rusReq":"Приказ от 16.11.2020 № ҚР ДСМ-195/2020","kazUrl":"https://adilet.zan.kz/kaz/docs/V2000021654","rusUrl":"https://adilet.zan.kz/rus/docs/V2000021654","keywords":"санпин санпины санитарные требования санитариялық талаптар"},{"n":82,"docId":"V2200028977","kazTitle":"Дезинфекцияны, дезинсекцияны және дератизацияны ұйымдастыру жөніндегі санитариялық қағидалар","kazReq":"29.07.2022 № ҚР ДСМ-68 бұйрық","rusTitle":"Санитарные правила организации дезинфекции, дезинсекции и дератизации","rusReq":"Приказ от 29.07.2022 № ҚР ДСМ-68","kazUrl":"https://adilet.zan.kz/kaz/docs/V2200028977","rusUrl":"https://adilet.zan.kz/rus/docs/V2200028977","keywords":"санпин санпины санитарные требования санитариялық талаптар"},{"n":83,"docId":"V2300031934","kazTitle":"Су көздеріне және шаруашылық-ауыз сумен жабдықтауға қойылатын санитариялық-эпидемиологиялық талаптар","kazReq":"Тіркеу № 31934","rusTitle":"Санитарные требования к водоисточникам и хозяйственно-питьевому водоснабжению","rusReq":"Рег. № 31934","kazUrl":"https://adilet.zan.kz/kaz/docs/V2300031934","rusUrl":"https://adilet.zan.kz/rus/docs/V2300031934","keywords":"санпин санпины санитарные требования санитариялық талаптар"},{"n":84,"docId":"V2200030964","kazTitle":"Халықтың санитариялық-эпидемиологиялық саламаттылығы саласындағы тәуекел дәрежесін бағалау өлшемшарттары мен тексеру парақтары","kazReq":"02.12.2022 № ҚР ДСМ-152/117 бірлескен бұйрық","rusTitle":"Критерии оценки степени риска и проверочные листы в сфере санитарно-эпидемиологического благополучия населения","rusReq":"Совместный приказ от 02.12.2022 № ҚР ДСМ-152/117","kazUrl":"https://adilet.zan.kz/kaz/docs/V2200030964","rusUrl":"https://adilet.zan.kz/rus/docs/V2200030964","keywords":"санпин санпины санитарные требования санитариялық талаптар"},{"n":85,"docId":"V2100023890","kazTitle":"Білім беру объектілеріне қойылатын санитариялық-эпидемиологиялық талаптар","kazReq":"ҚР Денсаулық сақтау министрінің 2021 жылғы 5 тамыздағы № ҚР ДСМ-76 бұйрығы","rusTitle":"Санитарно-эпидемиологические требования к объектам образования","rusReq":"Приказ МЗ РК от 05.08.2021 № ҚР ДСМ-76","kazUrl":"https://adilet.zan.kz/kaz/docs/V2100023890","rusUrl":"https://adilet.zan.kz/rus/docs/V2100023890","noteKz":"Мектепке арналған негізгі СанПиН: кабинеттерге, жарықтандыруға, сабақ кестесіне, компьютер сыныбына, асханаға және температура режиміне талаптар.","noteRu":"Базовый школьный СанПиН: требования к кабинетам, освещению, расписанию, учебной нагрузке, компьютерным классам, столовой и температурному режиму.","keywords":"санпин санпины санитарные нормы правила гигиена школа кабинет столовая освещение компьютерный класс расписание дсм-76 76 санитариялық талаптар санпин санпины санитарные требования санитариялық талаптар"}]},{"idx":13,"roman":"XIII","kazTitle":"Медициналық қызмет көрсету","rusTitle":"Медицинское обслуживание","roles":["zam_ahch","preschool","zam_vr"],"items":[{"n":86,"docId":"V2000021443","kazTitle":"Міндетті медициналық қарап-тексерулерді өткізу қағидалары","kazReq":"15.10.2020 № ҚР ДСМ-131/2020 бұйрық","rusTitle":"Правила обязательных медицинских осмотров","rusReq":"Приказ от 15.10.2020 № ҚР ДСМ-131/2020","kazUrl":"https://adilet.zan.kz/kaz/docs/V2000021443","rusUrl":"https://adilet.zan.kz/rus/docs/V2000021443"},{"n":87,"docId":"V2000021652","kazTitle":"Жеке медициналық кітапшаларды беру, есепке алу және жүргізу қағидалары","kazReq":"16.11.2020 № ҚР ДСМ-196/2020 бұйрық","rusTitle":"Правила выдачи, учета и ведения личных медицинских книжек","rusReq":"Приказ от 16.11.2020 № ҚР ДСМ-196/2020","kazUrl":"https://adilet.zan.kz/kaz/docs/V2000021652","rusUrl":"https://adilet.zan.kz/rus/docs/V2000021652"},{"n":88,"docId":"V2300032069","kazTitle":"Орта білім беру ұйымдарында медициналық көмек көрсетуді ұйымдастыру стандарты","kazReq":"Тіркеу № 32069","rusTitle":"Стандарт организации оказания медицинской помощи в организациях среднего образования","rusReq":"Рег. № 32069","kazUrl":"https://adilet.zan.kz/kaz/docs/V2300032069","rusUrl":"https://adilet.zan.kz/rus/docs/V2300032069","keywords":"одаренные одарённые олимпиады конкурсы дарынды балалар"},{"n":89,"docId":"V2000021080","kazTitle":"Денсаулық сақтау объектілеріне қойылатын санитариялық-эпидемиологиялық талаптар (медициналық пунктке қолданылуына қарай)","kazReq":"11.08.2020 № ҚР ДСМ-96/2020 бұйрық","rusTitle":"Санитарно-эпидемиологические требования к объектам здравоохранения (для медпункта — по применимости)","rusReq":"Приказ от 11.08.2020 № ҚР ДСМ-96/2020","kazUrl":"https://adilet.zan.kz/kaz/docs/V2000021080","rusUrl":"https://adilet.zan.kz/rus/docs/V2000021080"}]},{"idx":14,"roman":"XIV","kazTitle":"Терроризмге қарсы қорғалу","rusTitle":"Антитеррористическая защищённость","roles":["director","zam_ahch","zam_it"],"items":[{"n":90,"docId":"P2100000234","kazTitle":"Объектілерді террористік тұрғыдан осал объектілерге жатқызу қағидалары мен өлшемшарттары","kazReq":"12.04.2021 № 234 қаулы","rusTitle":"Правила и критерии отнесения объектов к уязвимым в террористическом отношении","rusReq":"Постановление от 12.04.2021 № 234","kazUrl":"https://adilet.zan.kz/kaz/docs/P2100000234","rusUrl":"https://adilet.zan.kz/rus/docs/P2100000234"},{"n":91,"docId":"P2100000305","kazTitle":"Террористік тұрғыдан осал объектілердің терроризмге қарсы қорғалуын ұйымдастыруға қойылатын талаптар","kazReq":"06.05.2021 № 305 қаулы","rusTitle":"Требования к организации антитеррористической защиты объектов, уязвимых в террористическом отношении","rusReq":"Постановление от 06.05.2021 № 305","kazUrl":"https://adilet.zan.kz/kaz/docs/P2100000305","rusUrl":"https://adilet.zan.kz/rus/docs/P2100000305"},{"n":92,"docId":"V2300032950","kazTitle":"Террористік тұрғыдан осал объектілердің терроризмге қарсы қорғалуының үлгілік паспорты","kazReq":"14.06.2023 № 481 және 26.06.2023 № 51 бірлескен бұйрық","rusTitle":"Типовой паспорт антитеррористической защищенности объектов УТО","rusReq":"Совместный приказ от 14.06.2023 № 481 и 26.06.2023 № 51","kazUrl":"https://adilet.zan.kz/kaz/docs/V2300032950","rusUrl":"https://adilet.zan.kz/rus/docs/V2300032950"},{"n":93,"docId":"V1900018239","kazTitle":"Білім беру ұйымдарын бейнебақылау жүйелерімен жарақтандыру стандарттары (қолданылуына қарай)","kazReq":"23.01.2019 № 49/32 бірлескен бұйрық","rusTitle":"Стандарты оснащения организаций образования системами видеонаблюдения (по применимости)","rusReq":"Совместный приказ от 23.01.2019 № 49/32","kazUrl":"https://adilet.zan.kz/kaz/docs/V1900018239","rusUrl":"https://adilet.zan.kz/rus/docs/V1900018239","keywords":"одаренные одарённые олимпиады конкурсы дарынды балалар"},{"n":94,"docId":"Z000000085_","kazTitle":"Күзет қызметі туралы","kazReq":"19.10.2000 № 85 Заң","rusTitle":"Об охранной деятельности","rusReq":"Закон от 19.10.2000 № 85","kazUrl":"https://adilet.zan.kz/kaz/docs/Z000000085_","rusUrl":"https://adilet.zan.kz/rus/docs/Z000000085_"},{"n":95,"docId":"Z050000031_","kazTitle":"Экстремизмге қарсы іс-қимыл туралы","kazReq":"18.02.2005 № 31 Заң","rusTitle":"О противодействии экстремизму","rusReq":"Закон от 18.02.2005 № 31","kazUrl":"https://adilet.zan.kz/kaz/docs/Z050000031_","rusUrl":"https://adilet.zan.kz/rus/docs/Z050000031_"},{"n":96,"docId":"Z990000416_","kazTitle":"Терроризмге қарсы іс-қимыл туралы","kazReq":"ҚР 1999 жылғы 13 шілдедегі № 416-I Заңы","rusTitle":"О противодействии терроризму","rusReq":"Закон РК от 13.07.1999 № 416-I","kazUrl":"https://adilet.zan.kz/kaz/docs/Z990000416_","rusUrl":"https://adilet.zan.kz/rus/docs/Z990000416_"},{"n":97,"docId":"V2200027414","kazTitle":"Террористік тұрғыдан осал білім беру объектілерінің терроризмге қарсы қорғалуын ұйымдастыру жөніндегі нұсқаулық","kazReq":"ҚР Білім және ғылым министрінің 2022 жылғы 30 наурыздағы № 117 бұйрығы","rusTitle":"Инструкция по организации антитеррористической защиты объектов образования, уязвимых в террористическом отношении","rusReq":"Приказ МОН РК от 30.03.2022 № 117","kazUrl":"https://adilet.zan.kz/kaz/docs/V2200027414","rusUrl":"https://adilet.zan.kz/rus/docs/V2200027414"}]},{"idx":15,"roman":"XV","kazTitle":"Өрт қауіпсіздігі және азаматтық қорғау","rusTitle":"Пожарная безопасность и гражданская защита","roles":["zam_ahch","director"],"items":[{"n":98,"docId":"V2100024045","kazTitle":"«Өрт қауіпсіздігіне қойылатын жалпы талаптар» техникалық регламенті","kazReq":"17.08.2021 № 405 бұйрық","rusTitle":"Технический регламент «Общие требования к пожарной безопасности»","rusReq":"Приказ от 17.08.2021 № 405","kazUrl":"https://adilet.zan.kz/kaz/docs/V2100024045","rusUrl":"https://adilet.zan.kz/rus/docs/V2100024045"},{"n":99,"docId":"V1400009510","kazTitle":"Қызметкерлерді өрт қауіпсіздігі шараларына оқыту қағидалары","kazReq":"09.06.2014 № 276 бұйрық","rusTitle":"Правила обучения работников мерам пожарной безопасности","rusReq":"Приказ от 09.06.2014 № 276","kazUrl":"https://adilet.zan.kz/kaz/docs/V1400009510","rusUrl":"https://adilet.zan.kz/rus/docs/V1400009510"},{"n":100,"docId":"V1500010716","kazTitle":"Азаматтық қорғаныс іс-шараларын ұйымдастыру және жүргізу қағидалары","kazReq":"06.03.2015 № 190 бұйрық","rusTitle":"Правила организации и ведения мероприятий гражданской обороны","rusReq":"Приказ от 06.03.2015 № 190","kazUrl":"https://adilet.zan.kz/kaz/docs/V1500010716","rusUrl":"https://adilet.zan.kz/rus/docs/V1500010716"},{"n":101,"docId":"V2000020990","kazTitle":"Азаматтық қорғау саласында халықты және мамандарды ақпараттандыру, білімді насихаттау, оқыту қағидалары","kazReq":"02.07.2020 № 494 бұйрық","rusTitle":"Правила информирования, пропаганды знаний, обучения населения и специалистов в сфере гражданской защиты","rusReq":"Приказ от 02.07.2020 № 494","kazUrl":"https://adilet.zan.kz/kaz/docs/V2000020990","rusUrl":"https://adilet.zan.kz/rus/docs/V2000020990"},{"n":102,"docId":"V1800017647","kazTitle":"Өрт қауіпсіздігі және азаматтық қорғаныс саласындағы тәуекел дәрежесін бағалау өлшемшарттары мен тексеру парақтары","kazReq":"30.10.2018 № 758/31 бірлескен бұйрық","rusTitle":"Критерии оценки степени риска и проверочные листы в области пожарной безопасности и гражданской обороны","rusReq":"Совместный приказ от 30.10.2018 № 758/31","kazUrl":"https://adilet.zan.kz/kaz/docs/V1800017647","rusUrl":"https://adilet.zan.kz/rus/docs/V1800017647"},{"n":103,"docId":"Z1400000188","kazTitle":"Азаматтық қорғау туралы","kazReq":"ҚР 2014 жылғы 11 сәуірдегі № 188-V Заңы","rusTitle":"О гражданской защите","rusReq":"Закон РК от 11.04.2014 № 188-V","kazUrl":"https://adilet.zan.kz/kaz/docs/Z1400000188","rusUrl":"https://adilet.zan.kz/rus/docs/Z1400000188"},{"n":104,"docId":"V2200026867","kazTitle":"Өрт қауіпсіздігі қағидалары","kazReq":"ҚР Төтенше жағдайлар министрінің 2022 жылғы 21 ақпандағы № 55 бұйрығы","rusTitle":"Правила пожарной безопасности","rusReq":"Приказ МЧС РК от 21.02.2022 № 55","kazUrl":"https://adilet.zan.kz/kaz/docs/V2200026867","rusUrl":"https://adilet.zan.kz/rus/docs/V2200026867"}]},{"idx":16,"roman":"XVI","kazTitle":"Еңбек қауіпсіздігі және еңбекті қорғау","rusTitle":"Безопасность и охрана труда","roles":["zam_ahch","director","deloproizv"],"items":[{"n":105,"docId":"V1500012665","kazTitle":"Еңбек қауіпсіздігі және еңбекті қорғау мәселелері бойынша оқыту, нұсқау беру және білімін тексеру қағидалары","kazReq":"25.12.2015 № 1019 бұйрық","rusTitle":"Правила обучения, инструктирования и проверок знаний по безопасности и охране труда","rusReq":"Приказ от 25.12.2015 № 1019","kazUrl":"https://adilet.zan.kz/kaz/docs/V1500012665","rusUrl":"https://adilet.zan.kz/rus/docs/V1500012665"},{"n":106,"docId":"V1500012534","kazTitle":"Еңбек қауіпсіздігі және еңбекті қорғау жөніндегі нұсқаулықтарды әзірлеу, бекіту және қайта қарау қағидалары","kazReq":"30.11.2015 № 927 бұйрық","rusTitle":"Правила разработки, утверждения и пересмотра инструкций по безопасности и охране труда","rusReq":"Приказ от 30.11.2015 № 927","kazUrl":"https://adilet.zan.kz/kaz/docs/V1500012534","rusUrl":"https://adilet.zan.kz/rus/docs/V1500012534"},{"n":107,"docId":"V1500012743","kazTitle":"Өндірістік объектілерді еңбек жағдайлары бойынша міндетті мерзімдік аттестаттау қағидалары (қолданылуына қарай)","kazReq":"Тіркеу № 12743","rusTitle":"Правила обязательной периодической аттестации производственных объектов по условиям труда (по применимости)","rusReq":"Рег. № 12743","kazUrl":"https://adilet.zan.kz/kaz/docs/V1500012743","rusUrl":"https://adilet.zan.kz/rus/docs/V1500012743"}]},{"idx":17,"roman":"XVII","kazTitle":"Газбен жабдықтау, жылыту және электр қауіпсіздігі","rusTitle":"Газоснабжение, отопление и электробезопасность","roles":["zam_ahch","director"],"items":[{"n":108,"docId":"Z1200000532","kazTitle":"Газ және газбен жабдықтау туралы","kazReq":"09.01.2012 № 532-IV Заң","rusTitle":"О газе и газоснабжении","rusReq":"Закон от 09.01.2012 № 532-IV","kazUrl":"https://adilet.zan.kz/kaz/docs/Z1200000532","rusUrl":"https://adilet.zan.kz/rus/docs/Z1200000532"},{"n":109,"docId":"V1700015986","kazTitle":"Газбен жабдықтау жүйелері объектілерінің қауіпсіздігі жөніндегі талаптар","kazReq":"09.10.2017 № 673 бұйрық","rusTitle":"Требования по безопасности объектов систем газоснабжения","rusReq":"Приказ от 09.10.2017 № 673","kazUrl":"https://adilet.zan.kz/kaz/docs/V1700015986","rusUrl":"https://adilet.zan.kz/rus/docs/V1700015986"},{"n":110,"docId":"Z040000588_","kazTitle":"Электр энергетикасы туралы","kazReq":"09.07.2004 № 588 Заң","rusTitle":"Об электроэнергетике","rusReq":"Закон от 09.07.2004 № 588","kazUrl":"https://adilet.zan.kz/kaz/docs/Z040000588_","rusUrl":"https://adilet.zan.kz/rus/docs/Z040000588_"},{"n":111,"docId":"Z2400000120","kazTitle":"Жылу энергетикасы туралы","kazReq":"08.07.2024 № 120-VIII Заң (қолданылуына қарай)","rusTitle":"О теплоэнергетике","rusReq":"Закон от 08.07.2024 № 120-VIII (по применимости)","kazUrl":"https://adilet.zan.kz/kaz/docs/Z2400000120","rusUrl":"https://adilet.zan.kz/rus/docs/Z2400000120"},{"n":112,"docId":"V1500010949","kazTitle":"Тұтынушылардың электр қондырғыларын техникалық пайдалану қағидалары","kazReq":"Тіркеу № 10949","rusTitle":"Правила технической эксплуатации электроустановок потребителей","rusReq":"Рег. № 10949","kazUrl":"https://adilet.zan.kz/kaz/docs/V1500010949","rusUrl":"https://adilet.zan.kz/rus/docs/V1500010949"},{"n":113,"docId":"V1500010889","kazTitle":"Тұтынушылардың электр қондырғыларын пайдалану кезіндегі қауіпсіздік техникасы қағидалары","kazReq":"Тіркеу № 10889","rusTitle":"Правила техники безопасности при эксплуатации электроустановок потребителей","rusReq":"Рег. № 10889","kazUrl":"https://adilet.zan.kz/kaz/docs/V1500010889","rusUrl":"https://adilet.zan.kz/rus/docs/V1500010889"}]},{"idx":18,"roman":"XVIII","kazTitle":"Сыбайлас жемқорлыққа қарсы іс-қимыл","rusTitle":"Противодействие коррупции","roles":["director","deloproizv"],"items":[{"n":114,"docId":"Z1500000410","kazTitle":"Сыбайлас жемқорлыққа қарсы іс-қимыл туралы","kazReq":"18.11.2015 № 410-V Заң","rusTitle":"О противодействии коррупции","rusReq":"Закон от 18.11.2015 № 410-V","kazUrl":"https://adilet.zan.kz/kaz/docs/Z1500000410","rusUrl":"https://adilet.zan.kz/rus/docs/Z1500000410"},{"n":115,"docId":"V1600014441","kazTitle":"Сыбайлас жемқорлық тәуекелдеріне ішкі талдау жүргізудің үлгілік қағидалары","kazReq":"19.10.2016 № 12 бұйрық","rusTitle":"Типовые правила проведения внутреннего анализа коррупционных рисков","rusReq":"Приказ от 19.10.2016 № 12","kazUrl":"https://adilet.zan.kz/kaz/docs/V1600014441","rusUrl":"https://adilet.zan.kz/rus/docs/V1600014441"},{"n":116,"docId":"Z1500000401","kazTitle":"Ақпаратқа қол жеткізу туралы","kazReq":"16.11.2015 № 401-V Заң","rusTitle":"О доступе к информации","rusReq":"Закон от 16.11.2015 № 401-V","kazUrl":"https://adilet.zan.kz/kaz/docs/Z1500000401","rusUrl":"https://adilet.zan.kz/rus/docs/Z1500000401","noteKz":"16-бап — білім беру ұйымының ресми интернет-ресурсында (мектеп сайтында) ақпаратты міндетті орналастыру және жаңарту талаптары.","noteRu":"Ст. 16 — правовая основа официального сайта школы: перечень обязательной информации, открытость данных и сроки обновления на интернет-ресурсе.","keywords":"сайт школы официальный сайт интернет-ресурс наполнение сайта доступ к информации открытость 401 401-v мектеп сайты ақпаратқа қол жеткізу"}]},{"idx":19,"roman":"XIX","kazTitle":"Іс жүргізу және архив ісі","rusTitle":"Делопроизводство и архивное дело","roles":["deloproizv","director","librarian"],"items":[{"n":117,"docId":"V2300033339","kazTitle":"Құжаттама жасау және құжаттаманы басқару қағидалары","kazReq":"25.08.2023 № 236 бұйрық","rusTitle":"Правила документирования и управления документацией","rusReq":"Приказ от 25.08.2023 № 236","kazUrl":"https://adilet.zan.kz/kaz/docs/V2300033339","rusUrl":"https://adilet.zan.kz/rus/docs/V2300033339"},{"n":118,"docId":"G25JC000279","kazTitle":"Сақтау мерзімдері көрсетілген үлгілік құжаттар тізбесі","kazReq":"17.06.2025 № 279-НҚ бұйрық","rusTitle":"Перечень типовых документов с указанием сроков хранения","rusReq":"Приказ от 17.06.2025 № 279-НҚ","kazUrl":"https://adilet.zan.kz/kaz/docs/G25JC000279","rusUrl":"https://adilet.zan.kz/rus/docs/G25JC000279"},{"n":119,"docId":"Z980000326_","kazTitle":"Ұлттық архив қоры және архивтер туралы","kazReq":"22.12.1998 № 326-I Заң","rusTitle":"О Национальном архивном фонде и архивах","rusReq":"Закон от 22.12.1998 № 326-I","kazUrl":"https://adilet.zan.kz/kaz/docs/Z980000326_","rusUrl":"https://adilet.zan.kz/rus/docs/Z980000326_"}]},{"idx":20,"roman":"XX","kazTitle":"Мемлекеттік қызметтер және әлеуметтік қолдау","rusTitle":"Государственные услуги и социальная поддержка","roles":["zam_it","psych_soc","deloproizv"],"items":[{"n":120,"docId":"Z1300000088","kazTitle":"Мемлекеттік көрсетілетін және әлеуметтік жауапты қызметтер туралы","kazReq":"ҚР 2013 жылғы 15 сәуірдегі № 88-V Заңы","rusTitle":"О государственных и социально ответственных услугах","rusReq":"Закон РК от 15.04.2013 № 88-V","kazUrl":"https://adilet.zan.kz/kaz/docs/Z1300000088","rusUrl":"https://adilet.zan.kz/rus/docs/Z1300000088"},{"n":121,"docId":"P080000064_","kazTitle":"Білім алушылар мен тәрбиеленушілерге қаржылық және материалдық көмек көрсетуге арналған қаражатты қалыптастыру, бағыттау және бөлу қағидалары","kazReq":"ҚР Үкіметінің 2008 жылғы 25 қаңтардағы № 64 қаулысы","rusTitle":"Правила формирования, направления и распределения средств на финансовую и материальную помощь обучающимся и воспитанникам","rusReq":"Постановление Правительства РК от 25.01.2008 № 64","kazUrl":"https://adilet.zan.kz/kaz/docs/P080000064_","rusUrl":"https://adilet.zan.kz/rus/docs/P080000064_"},{"n":122,"docId":"V2000020478","kazTitle":"Отбасы және балалар саласында мемлекеттік қызметтер көрсету қағидалары","kazReq":"ҚР Білім және ғылым министрінің 2020 жылғы 24 сәуірдегі № 158 бұйрығы","rusTitle":"Правила оказания государственных услуг в сфере семьи и детей","rusReq":"Приказ МОН РК от 24.04.2020 № 158","kazUrl":"https://adilet.zan.kz/kaz/docs/V2000020478","rusUrl":"https://adilet.zan.kz/rus/docs/V2000020478"}]},{"idx":21,"roman":"XXI","kazTitle":"Мектепке дейінгі тәрбие мен оқыту","rusTitle":"Дошкольное воспитание и обучение","roles":["preschool","zam_ur","director"],"items":[{"n":123,"docId":"V2000020883","kazTitle":"Мектепке дейінгі білім беру саласында мемлекеттік қызметтер көрсету қағидалары","kazReq":"19.06.2020 № 254 бұйрық","rusTitle":"Правила оказания государственных услуг в сфере дошкольного образования","rusReq":"Приказ от 19.06.2020 № 254","kazUrl":"https://adilet.zan.kz/kaz/docs/V2000020883","rusUrl":"https://adilet.zan.kz/rus/docs/V2000020883"},{"n":124,"docId":"V1200008275","kazTitle":"Мектепке дейінгі тәрбие мен оқытудың үлгілік оқу жоспарлары","kazReq":"ҚР Білім және ғылым министрінің 2012 жылғы 20 желтоқсандағы № 557 бұйрығы","rusTitle":"Типовые учебные планы дошкольного воспитания и обучения","rusReq":"Приказ МОН РК от 20.12.2012 № 557","kazUrl":"https://adilet.zan.kz/kaz/docs/V1200008275","rusUrl":"https://adilet.zan.kz/rus/docs/V1200008275"},{"n":125,"docId":"V1600014235","kazTitle":"Мектепке дейінгі тәрбие мен оқытудың үлгілік оқу бағдарламалары","kazReq":"ҚР Білім және ғылым министрінің міндетін атқарушының 2016 жылғы 12 тамыздағы № 499 бұйрығы","rusTitle":"Типовые учебные программы дошкольного воспитания и обучения","rusReq":"Приказ и.о. МОН РК от 12.08.2016 № 499","kazUrl":"https://adilet.zan.kz/kaz/docs/V1600014235","rusUrl":"https://adilet.zan.kz/rus/docs/V1600014235"},{"n":126,"docId":"V2100023469","kazTitle":"Мектепке дейінгі ұйымдар мен сәбилер үйлеріне қойылатын санитариялық-эпидемиологиялық талаптар","kazReq":"ҚР Денсаулық сақтау министрінің 2021 жылғы 9 шілдедегі № ҚР ДСМ-59 бұйрығы","rusTitle":"Санитарно-эпидемиологические требования к дошкольным организациям и домам ребенка","rusReq":"Приказ МЗ РК от 09.07.2021 № ҚР ДСМ-59","kazUrl":"https://adilet.zan.kz/kaz/docs/V2100023469","rusUrl":"https://adilet.zan.kz/rus/docs/V2100023469","keywords":"санпин санпины санитарные правила мини-центр дошкольное дсм-59 59 санитариялық талаптар шағын орталық"}]},{"idx":22,"roman":"XXII","kazTitle":"Цифрландыру, киберқауіпсіздік, мектеп сайты, ҰБДҚ және дербес деректер","rusTitle":"Цифровизация, кибербезопасность, сайт школы, НОБД и персональные данные","roles":["zam_it","zam_ur","director","deloproizv"],"items":[{"n":127,"docId":"Z1500000418","kazTitle":"Киберқауіпсіздік туралы","kazReq":"24.11.2015 № 418-V Заң","rusTitle":"О кибербезопасности","rusReq":"Закон от 24.11.2015 № 418-V","kazUrl":"https://adilet.zan.kz/kaz/docs/Z1500000418","rusUrl":"https://adilet.zan.kz/rus/docs/Z1500000418","noteKz":"Ақпараттандыру, электрондық ресурстар және киберқауіпсіздікті қамтамасыз етудің негізгі заңы.","noteRu":"Базовый закон об информатизации, защите электронных информационных ресурсов и обеспечении кибербезопасности.","keywords":"кибербезопасность информатизация информационная безопасность иб сайт школы защита данных 418 киберқауіпсіздік ақпараттандыру"},{"n":128,"docId":"V2000021498","kazTitle":"Дербес деректерді жинау, өңдеу қағидалары","kazReq":"21.10.2020 № 395/НҚ бұйрық","rusTitle":"Правила сбора, обработки персональных данных","rusReq":"Приказ от 21.10.2020 № 395/НҚ","kazUrl":"https://adilet.zan.kz/kaz/docs/V2000021498","rusUrl":"https://adilet.zan.kz/rus/docs/V2000021498","keywords":"персональные данные сбор обработка защита данных кибербезопасность 395 дербес деректер"},{"n":129,"docId":"P1600000832","kazTitle":"Цифрландыру және киберқауіпсіздікті қамтамасыз ету салаларындағы бірыңғай талаптар","kazReq":"20.12.2016 № 832 қаулы","rusTitle":"Единые требования в сфере цифровизации и обеспечения кибербезопасности","rusReq":"Постановление от 20.12.2016 № 832","kazUrl":"https://adilet.zan.kz/kaz/docs/P1600000832","rusUrl":"https://adilet.zan.kz/rus/docs/P1600000832","noteKz":"АКТ және ақпараттық қауіпсіздік (киберқауіпсіздік) саласындағы бірыңғай талаптар: желіні, серверлерді, компьютерлер мен сайтты қорғау.","noteRu":"Единые требования в области ИКТ и информационной безопасности: защита школьной сети, компьютеров, паролей, резервного копирования и интернет-ресурсов.","keywords":"кибербезопасность информационная безопасность иб единые требования икт сайт школы защита сети пароли 832 киберқауіпсіздік ақпараттық қауіпсіздік"},{"n":130,"docId":"Z1300000094","kazTitle":"Дербес деректер және оларды қорғау туралы","kazReq":"ҚР 2013 жылғы 21 мамырдағы № 94-V Заңы","rusTitle":"О персональных данных и их защите","rusReq":"Закон РК от 21.05.2013 № 94-V","kazUrl":"https://adilet.zan.kz/kaz/docs/Z1300000094","rusUrl":"https://adilet.zan.kz/rus/docs/Z1300000094","noteKz":"Оқушылардың, ата-аналар мен педагогтердің дербес деректерін жинау, сақтау, өңдеу және қорғау талаптары (фото/видео жариялауға келісім).","noteRu":"Защита персональных данных учеников, родителей и педагогов: письменное согласие на сбор, обработку и публикацию фото/видео на сайте и в соцсетях.","keywords":"персональные данные защита данных согласие родителей слив фото публикация фото сайт школы кибербезопасность 94 дербес деректер фото жариялау"},{"n":131,"docId":"V2200029187","kazTitle":"ҰБДҚ цифрлық жүйесін қалыптастыру, сүйемелдеу, жүйелік-техникалық қызмет көрсету, интеграциялау және киберқауіпсіздігін қамтамасыз ету қағидалары","kazReq":"ҚР Оқу-ағарту министрінің 2022 жылғы 9 тамыздағы № 354 бұйрығы","rusTitle":"Правила формирования, сопровождения, системно-технического обслуживания, интеграции и обеспечения кибербезопасности цифровой системы НОБД","rusReq":"Приказ МП РК от 09.08.2022 № 354","kazUrl":"https://adilet.zan.kz/kaz/docs/V2200029187","rusUrl":"https://adilet.zan.kz/rus/docs/V2200029187","keywords":"нобд ҰБДҚ кибербезопасность цифровая система информатизация 354"},{"n":132,"docId":"V14H0009940","kazTitle":"Білім беру мониторингін жүзеге асыру қағидалары","kazReq":"ҚР Білім және ғылым министрінің 2014 жылғы 12 қарашадағы № 459 бұйрығы","rusTitle":"Правила осуществления образовательного мониторинга","rusReq":"Приказ МОН РК от 12.11.2014 № 459","kazUrl":"https://adilet.zan.kz/kaz/docs/V14H0009940","rusUrl":"https://adilet.zan.kz/rus/docs/V14H0009940"},{"n":133,"docId":"V1200008369","kazTitle":"Білім беру мониторингі шеңберінде әкімшілік деректерді жинауға арналған нысандар","kazReq":"ҚР Білім және ғылым министрінің 2012 жылғы 27 желтоқсандағы № 570 бұйрығы","rusTitle":"Формы для сбора административных данных в рамках образовательного мониторинга","rusReq":"Приказ МОН РК от 27.12.2012 № 570","kazUrl":"https://adilet.zan.kz/kaz/docs/V1200008369","rusUrl":"https://adilet.zan.kz/rus/docs/V1200008369"},{"n":134,"docId":"Z1500000401","kazTitle":"Ақпаратқа қол жеткізу туралы","kazReq":"2015 жылғы 16 қарашадағы № 401-V Заң","rusTitle":"О доступе к информации","rusReq":"Закон РК от 16.11.2015 № 401-V","kazUrl":"https://adilet.zan.kz/kaz/docs/Z1500000401","rusUrl":"https://adilet.zan.kz/rus/docs/Z1500000401","noteKz":"16-бап — білім беру ұйымының ресми интернет-ресурсында (мектеп сайтында) ақпаратты міндетті орналастыру және жаңарту талаптары.","noteRu":"Ст. 16 — правовая основа официального сайта школы: перечень обязательной информации, открытость данных и сроки обновления на интернет-ресурсе.","keywords":"сайт школы официальный сайт интернет-ресурс наполнение сайта доступ к информации открытость 401 401-v мектеп сайты ақпаратқа қол жеткізу"},{"n":135,"docId":"V2500035902","kazTitle":"Мемлекеттік органдардың интернет-ресурстарын ақпаратпен толықтыру қағидалары және олардың мазмұнына қойылатын талаптар","kazReq":"ҚР Мәдениет және ақпарат министрінің 31.03.2025 № 124-НҚ бұйрығы","rusTitle":"Правила информационного наполнения интернет-ресурсов государственных органов и требования к их содержанию","rusReq":"Приказ МКИ РК от 31.03.2025 № 124-НҚ","kazUrl":"https://adilet.zan.kz/kaz/docs/V2500035902","rusUrl":"https://adilet.zan.kz/rus/docs/V2500035902","noteKz":"Ресми интернет-ресурстарды ақпаратпен толықтыру тәртібі, бөлімдер құрылымы, тілдік нұсқалар және мазмұнға қойылатын талаптар.","noteRu":"Порядок информационного наполнения официальных интернет-ресурсов, структура разделов, двуязычные версии и требования к контенту сайта.","keywords":"сайт школы официальный сайт интернет-ресурс наполнение сайта требования к сайту 124-нқ 124 мектеп сайты интернет-ресурс"},{"n":136,"docId":"V2200030534","kazTitle":"Білім беру саласындағы цифрлық объектілерге қойылатын ең төменгі талаптар","kazReq":"ҚР Оқу-ағарту министрінің 14.11.2022 № 456 бұйрығы","rusTitle":"Минимальные требования к цифровым объектам в области образования","rusReq":"Приказ МП РК от 14.11.2022 № 456","kazUrl":"https://adilet.zan.kz/kaz/docs/V2200030534","rusUrl":"https://adilet.zan.kz/rus/docs/V2200030534","noteKz":"Білім беру саласындағы цифрлық объектілерге, ЭБР-ге, ақпараттық жүйелерге және электрондық ресурстарға қойылатын ең төменгі талаптар.","noteRu":"Минимальные требования к цифровым объектам, ЭОР, информационным системам и электронным ресурсам организаций образования.","keywords":"цифровые объекты сайт школы эор информационные системы кибербезопасность 456 цифрлық объектілер мектеп сайты"}]},{"idx":23,"roman":"XXIII","kazTitle":"Кітапхана қызметі","rusTitle":"Библиотечная деятельность","roles":["librarian","zam_ur","zam_vr"],"items":[{"n":137,"docId":"V2000020708","kazTitle":"Оқулықтар мен оқу-әдістемелік кешендердің, оның ішінде электрондық нысандағы тізбесі","kazReq":"22.05.2020 № 216 бұйрық","rusTitle":"Перечень учебников и учебно-методических комплексов, в том числе в электронной форме","rusReq":"Приказ от 22.05.2020 № 216","kazUrl":"https://adilet.zan.kz/kaz/docs/V2000020708","rusUrl":"https://adilet.zan.kz/rus/docs/V2000020708"},{"n":138,"docId":"V1600013288","kazTitle":"Оқулықтармен және оқу-әдістемелік кешендермен қамтамасыз ету қағидалары","kazReq":"ҚР Білім және ғылым министрінің 2016 жылғы 28 қаңтардағы № 91 бұйрығы","rusTitle":"Правила обеспечения учебниками и учебно-методическими комплексами","rusReq":"Приказ МОН РК от 28.01.2016 № 91","kazUrl":"https://adilet.zan.kz/kaz/docs/V1600013288","rusUrl":"https://adilet.zan.kz/rus/docs/V1600013288"}]},{"idx":24,"roman":"XXIV","kazTitle":"Материалдық-техникалық қамтамасыз ету және тасымалдау","rusTitle":"Материально-техническое обеспечение и подвоз","roles":["zam_ahch","director"],"items":[{"n":139,"docId":"V1600013272","kazTitle":"Білім беру ұйымдарын жабдықтармен және жиһазбен жарақтандыру нормалары","kazReq":"22.01.2016 № 70 бұйрық","rusTitle":"Нормы оснащения оборудованием и мебелью организаций образования","rusReq":"Приказ от 22.01.2016 № 70","kazUrl":"https://adilet.zan.kz/kaz/docs/V1600013272","rusUrl":"https://adilet.zan.kz/rus/docs/V1600013272","keywords":"одаренные одарённые олимпиады конкурсы дарынды балалар"},{"n":140,"docId":"V1500011550","kazTitle":"Автомобиль көлігімен жолаушылар мен багажды тасымалдау қағидалары (тасымалдау ұйымдастырылған жағдайда)","kazReq":"ҚР Инвестициялар және даму министрінің міндетін атқарушының 2015 жылғы 26 наурыздағы № 349 бұйрығы","rusTitle":"Правила перевозок пассажиров и багажа автомобильным транспортом (при наличии подвоза)","rusReq":"Приказ и.о. МИР РК от 26.03.2015 № 349","kazUrl":"https://adilet.zan.kz/kaz/docs/V1500011550","rusUrl":"https://adilet.zan.kz/rus/docs/V1500011550"}]}];
+const ROLE_MAP = Object.fromEntries(ROLES.map(r => [r.id, r]));
+
+const QUICK_CHIPS = [
+  { kaz: "Түнгі уақыт (23:00)", rus: "Ночное время детей (23:00)", qKaz: "түнгі уақыт балалар", qRus: "до скольки детям на улице" },
+  { kaz: "Буллинг және Telegram-топтар", rus: "Буллинг и Telegram-группы", qKaz: "буллинг telegram", qRus: "буллинг телеграм группы" },
+  { kaz: "Мұғалімді құрметтемеу", rus: "Неуважение к учителю", qKaz: "мұғалімді құрметтемеу", qRus: "неуважение к учителю" },
+  { kaz: "Фото тарату / желі", rus: "Слив фото / сеть", qKaz: "фото тарату", qRus: "слив фото" },
+  { kaz: "Тарификация және табель", rus: "Тарификация и табель", qKaz: "тарификация табель", qRus: "тарификация табель" },
+  { kaz: "Мектеп сайты және АҚ", rus: "Сайт школы и ИБ", qKaz: "мектеп сайты киберқауіпсіздік", qRus: "сайт школы кибербезопасность" },
+  { kaz: "СанПиН", rus: "СанПиН", qKaz: "санпин", qRus: "санпин" },
+];
+
+const STOP_WORDS = new Set([
+  "в","во","на","к","ко","с","со","по","и","или","а","но","до","от","за","из","у","о","об","при","для","без","под","над","через",
+  "ли","не","ни","бы","же","то","это","как","что","где","когда","сколько","скольки","можно","нужно","надо","если","какой","какая","какие","какое","лиц",
+  "және","мен","бен","пен","үшін","туралы","бойынша","болады","ма","ме","ба","бе","па","пе","не","қалай","қайда"
+]);
+
+const STORAGE_FAV = "skai_npa_favorites_v2";
+let state = {
+  lang: "both", // "both" | "kaz" | "rus"
+  role: "all",
+  query: "",
+  favOnly: false,
+  favorites: new Set(JSON.parse(localStorage.getItem(STORAGE_FAV) || "[]")),
+  openBlocks: new Set(["I"]),
+};
+
+const els = {
+  searchInput: document.getElementById("searchInput"),
+  searchClear: document.getElementById("searchClear"),
+  quickChipsRow: document.getElementById("quickChipsRow"),
+  rolesChips: document.getElementById("rolesChips"),
+  tocList: document.getElementById("tocList"),
+  blocksContainer: document.getElementById("blocksContainer"),
+  resultsBar: document.getElementById("resultsBar"),
+  favToggleBtn: document.getElementById("favToggleBtn"),
+  favCountSpan: document.getElementById("favCountSpan"),
+  resetBtn: document.getElementById("resetBtn"),
+  expandAllBtn: document.getElementById("expandAllBtn"),
+  collapseAllBtn: document.getElementById("collapseAllBtn"),
+  toast: document.getElementById("toast"),
+  heroKaz: document.getElementById("heroKaz"),
+  heroRus: document.getElementById("heroRus"),
+  heroSub: document.getElementById("heroSub"),
+  schoolBannerKaz: document.getElementById("schoolBannerKaz"),
+  schoolBannerRus: document.getElementById("schoolBannerRus"),
+  rolesHeading: document.getElementById("rolesHeading"),
+  tocHeading: document.getElementById("tocHeading"),
+};
+
+function saveFavs() {
+  localStorage.setItem(STORAGE_FAV, JSON.stringify([...state.favorites]));
+}
+
+function showToast(msg) {
+  els.toast.textContent = msg;
+  els.toast.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => els.toast.classList.remove("show"), 2000);
+}
+
+function esc(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function normStr(s) {
+  return String(s || "").toLowerCase().replace(/ё/g, "е");
+}
+
+function stemWord(w) {
+  if (/^[0-9:-]+$/.test(w) || w.length <= 4) return w;
+  // Light stem for Russian & Kazakh words so inflections match reliably
+  const cut = w.replace(/(ами|ями|ого|его|ому|ему|ыми|ими|ость|ение|ания|ения|ться|тся|иях|иям|ией|уют|ают|овать|евать|ларды|лерді|дарды|дерді|тарды|терді|ларын|лерін|дағы|дегі|тағы|тегі|ның|нің|дың|дің|тың|тің|мен|бен|пен|лар|лер|дар|дер|тар|тер|ам|ям|ах|ях|ом|ем|ой|ей|ую|юю|ые|ие|ый|ий|ая|яя|ое|ее|ов|ев|ей|ии|ия|ию|ие|ы|и|а|я|у|ю|е|о)$/i, "");
+  return cut.length >= 3 ? cut : w.slice(0, Math.max(4, w.length - 2));
+}
+
+function tokenizeQuery(q) {
+  const cleaned = normStr(q).replace(/[^a-zа-яәіңғүұқөһ0-9:-]+/gi, " ").trim();
+  if (!cleaned) return [];
+  const raw = cleaned.split(/\s+/).filter(Boolean);
+  const meaningful = raw.filter(t => t.length >= 2 && !STOP_WORDS.has(t));
+  return meaningful.length ? meaningful : raw;
+}
+
+function highlight(text, q) {
+  const safe = esc(text);
+  if (!q) return safe;
+  const tokens = tokenizeQuery(q);
+  const parts = [];
+  const qNorm = q.trim();
+  if (qNorm.length >= 2 && qNorm.length <= 40) parts.push(qNorm);
+  for (const t of tokens) {
+    if (t.length >= 2) parts.push(t);
+    const st = stemWord(t);
+    if (st.length >= 4 && st !== t) parts.push(st);
+  }
+  const unique = [...new Set(parts)].sort((a, b) => b.length - a.length).slice(0, 8);
+  if (!unique.length) return safe;
+  const pattern = unique.map(p => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+  try {
+    return safe.replace(new RegExp("(" + pattern + ")", "gi"), '<mark class="hl">$1</mark>');
+  } catch {
+    return safe;
+  }
+}
+
+function roleLabel(roleObj, shortForm = false) {
+  if (state.lang === "kaz") return shortForm ? roleObj.shortKaz : roleObj.kaz;
+  if (state.lang === "rus") return shortForm ? roleObj.shortRus : roleObj.rus;
+  return shortForm ? (roleObj.shortKaz + " / " + roleObj.shortRus) : (roleObj.kaz + " / " + roleObj.rus);
+}
+
+function getFilteredBlocks() {
+  const qRaw = state.query.trim();
+  const q = normStr(qRaw);
+  const tokens = tokenizeQuery(qRaw);
+  const stems = tokens.map(stemWord);
+
+  const res = [];
+  for (const b of BLOCKS) {
+    if (state.role !== "all" && !b.roles.includes(state.role)) continue;
+    const roleSearchStr = b.roles.map(rid => {
+      const r = ROLE_MAP[rid];
+      return r ? (r.kaz + " " + r.rus) : "";
+    }).join(" ");
+    const blockHay = normStr(b.roman + " " + b.kazTitle + " " + b.rusTitle + " " + roleSearchStr);
+
+    const blockDirectMatch = q && (
+      b.roman.toLowerCase() === q ||
+      normStr(b.kazTitle).includes(q) ||
+      normStr(b.rusTitle).includes(q) ||
+      normStr(roleSearchStr).includes(q)
+    );
+
+    const items = b.items.filter(it => {
+      if (state.favOnly && !state.favorites.has(it.n)) return false;
+      if (!q || blockDirectMatch) return true;
+      const hay = normStr(
+        "#" + it.n + " " + it.n + " " + it.docId + " " +
+        it.kazTitle + " " + it.kazReq + " " +
+        it.rusTitle + " " + it.rusReq + " " +
+        (it.noteKz || "") + " " + (it.noteRu || "") + " " +
+        (it.keywords || "") + " " + blockHay
+      );
+      if (hay.includes(q)) return true;
+      if (!tokens.length) return true;
+
+      let matched = 0;
+      for (let i = 0; i < tokens.length; i++) {
+        if (hay.includes(tokens[i]) || (stems[i].length >= 3 && hay.includes(stems[i]))) {
+          matched++;
+        }
+      }
+      const need = tokens.length <= 2 ? tokens.length : Math.ceil(tokens.length * 0.6);
+      return matched >= need;
+    });
+
+    if (items.length > 0) {
+      res.push({ ...b, items });
+    }
+  }
+  return res;
+}
+
+function updateStaticLanguage() {
+  const L = state.lang;
+  const totalB = BLOCKS.length;
+  const totalD = BLOCKS.reduce((s, b) => s + b.items.length, 0);
+
+  els.heroKaz.style.display = (L === "rus") ? "none" : "";
+  els.heroRus.style.display = (L === "kaz") ? "none" : "";
+  els.schoolBannerKaz.style.display = (L === "rus") ? "none" : "";
+  els.schoolBannerRus.style.display = (L === "kaz") ? "none" : "";
+
+  if (L === "kaz") {
+    els.heroSub.textContent = "Барлық " + totalB + " бөлім мен " + totalD + " НҚА «Әділет» АҚЖ-дағы қолданыстағы редакцияларға тікелей сілтемелермен берілген. Лауазым бойынша сүзгілеу және өмірлік жағдайлар бойынша ақылды іздеу.";
+    els.searchInput.placeholder = "Іздеу: бұйрық № (130, 442, 127-2), жағдай (мыс. «түнгі уақыт», «буллинг», «мұғалімді құрметтемеу») ...";
+    els.rolesHeading.textContent = "Лауазым бойынша сүзгі";
+    els.tocHeading.textContent = "Бөлімдер";
+    els.expandAllBtn.textContent = "Барлығын ашу";
+    els.collapseAllBtn.textContent = "Жиыру";
+    els.resetBtn.textContent = "Сүзгіні тазарту";
+  } else if (L === "rus") {
+    els.heroSub.textContent = "Все " + totalB + " тематических блоков и " + totalD + " НПА с прямыми переходами на действующие редакции в ИПС «Әділет». Удобный фильтр по должностям и умный поиск по жизненным ситуациям.";
+    els.searchInput.placeholder = "Поиск: № приказа (130, 442), ситуация («до скольки детям на улице», «неуважение к учителю», «слив фото»)...";
+    els.rolesHeading.textContent = "Фильтр по должности сотрудника школы";
+    els.tocHeading.textContent = "Разделы";
+    els.expandAllBtn.textContent = "Развернуть все";
+    els.collapseAllBtn.textContent = "Свернуть все";
+    els.resetBtn.textContent = "Сбросить";
+  } else {
+    els.heroSub.textContent = totalB + " бөлім • " + totalD + " НҚА — «Әділет» АҚЖ-дағы қолданыстағы редакцияларға тікелей сілтемелер / " + totalB + " блоков • " + totalD + " НПА с прямыми переходами в ИПС «Әділет».";
+    els.searchInput.placeholder = "Іздеу / Поиск: № приказа (130, 442), ситуация («до скольки детям на улице», «буллинг», «сайт школы»)...";
+    els.rolesHeading.textContent = "Лауазым бойынша сүзгі / Фильтр по должности";
+    els.tocHeading.textContent = "Бөлімдер / Разделы";
+    els.expandAllBtn.textContent = "Барлығын ашу / Развернуть";
+    els.collapseAllBtn.textContent = "Жиыру / Свернуть";
+    els.resetBtn.textContent = "Тазарту / Сбросить";
+  }
+
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.lang === L);
+  });
+}
+
+function renderQuickChips() {
+  const L = state.lang;
+  const lbl = L === "kaz" ? "Жылдам сұрақтар:" : L === "rus" ? "Быстрые вопросы:" : "Жылдам сұрақтар / Быстрые вопросы:";
+  let html = '<span class="quick-label">' + esc(lbl) + '</span>';
+  for (const c of QUICK_CHIPS) {
+    const text = L === "kaz" ? c.kaz : c.rus;
+    const qVal = L === "kaz" ? c.qKaz : c.qRus;
+    const active = normStr(state.query.trim()) === normStr(qVal);
+    html += '<button type="button" class="quick-chip' + (active ? " active" : "") + '" data-quick="' + esc(qVal) + '">' + esc(text) + '</button>';
+  }
+  els.quickChipsRow.innerHTML = html;
+}
+
+function renderRoles() {
+  const totalAll = BLOCKS.reduce((s, b) => s + b.items.length, 0);
+  const allLabel = state.lang === "kaz" ? "Барлық НҚА" : state.lang === "rus" ? "Все НПА" : "Барлық НҚА / Все НПА";
+  let html = '<button type="button" class="role-chip' + (state.role === "all" ? " active" : "") + '" data-role="all">' +
+    '<span>' + esc(allLabel) + '</span><span class="chip-count">' + totalAll + '</span></button>';
+
+  for (const r of ROLES) {
+    const cnt = BLOCKS.filter(b => b.roles.includes(r.id)).reduce((s, b) => s + b.items.length, 0);
+    html += '<button type="button" class="role-chip' + (state.role === r.id ? " active" : "") + '" data-role="' + r.id + '">' +
+      '<span>' + esc(roleLabel(r, true)) + '</span><span class="chip-count">' + cnt + '</span></button>';
+  }
+  els.rolesChips.innerHTML = html;
+}
+
+function renderToc(filtered) {
+  const visibleMap = Object.fromEntries(filtered.map(b => [b.roman, b.items.length]));
+  els.tocList.innerHTML = BLOCKS.map(b => {
+    const cnt = visibleMap[b.roman] || 0;
+    const title = state.lang === "kaz" ? b.kazTitle : state.lang === "rus" ? b.rusTitle : b.rusTitle;
+    return '<li class="toc-item">' +
+      '<button type="button" class="toc-link' + (cnt === 0 ? " muted" : "") + '" data-jump="' + b.roman + '">' +
+        '<span class="toc-roman">' + b.roman + '</span>' +
+        '<span class="toc-title">' + esc(title) + '</span>' +
+        '<span class="toc-cnt">' + cnt + '</span>' +
+      '</button>' +
+    '</li>';
+  }).join("");
+}
+
+function renderAll() {
+  updateStaticLanguage();
+  renderQuickChips();
+  renderRoles();
+
+  const filtered = getFilteredBlocks();
+  renderToc(filtered);
+
+  const totalDocs = BLOCKS.reduce((s, b) => s + b.items.length, 0);
+  const shownDocs = filtered.reduce((s, b) => s + b.items.length, 0);
+  const q = state.query.trim();
+  const hasFilter = Boolean(q || state.role !== "all" || state.favOnly);
+
+  els.searchClear.classList.toggle("visible", Boolean(q));
+  els.resetBtn.style.display = hasFilter ? "" : "none";
+  els.favToggleBtn.classList.toggle("active-fav", state.favOnly);
+  els.favCountSpan.textContent = String(state.favorites.size);
+
+  if (state.lang === "kaz") {
+    els.resultsBar.innerHTML = 'Көрсетілгені: <strong>' + shownDocs + '</strong> / ' + totalDocs + ' НҚА (' + filtered.length + ' бөлім)';
+  } else if (state.lang === "rus") {
+    els.resultsBar.innerHTML = 'Показано: <strong>' + shownDocs + '</strong> из ' + totalDocs + ' НПА (' + filtered.length + ' блоков)';
+  } else {
+    els.resultsBar.innerHTML = 'Көрсетілгені / Показано: <strong>' + shownDocs + '</strong> / ' + totalDocs + ' НҚА (' + filtered.length + ' бөлім / блоков)';
+  }
+
+  const autoOpen = Boolean(q || state.role !== "all" || state.favOnly);
+
+  if (filtered.length === 0) {
+    const emptyTitle = state.favOnly
+      ? (state.lang === "kaz" ? "Таңдаулылар тізімі бос" : state.lang === "rus" ? "Список избранного пуст" : "Таңдаулылар бос / Избранное пусто")
+      : (state.lang === "kaz" ? "Ештеңе табылмады" : state.lang === "rus" ? "Ничего не найдено" : "Табылмады / Ничего не найдено");
+    const emptySub = state.favOnly
+      ? (state.lang === "kaz" ? "Қажетті бұйрықтардағы ★ белгісін басып сақтаңыз." : "Нажмите ★ на нужных приказах, чтобы сохранить их в быстрый доступ.")
+      : (state.lang === "kaz" ? "Басқа кілт сөзді немесе сүзгіні таңдап көріңіз." : "Попробуйте изменить поисковый запрос или сбросить фильтр по должности.");
+    els.blocksContainer.innerHTML = '<div class="empty-state"><h3>' + esc(emptyTitle) + '</h3><p>' + esc(emptySub) + '</p></div>';
+    return;
+  }
+
+  const copyLbl = state.lang === "kaz" ? "Сілтеме" : state.lang === "rus" ? "Копировать" : "Копировать";
+
+  els.blocksContainer.innerHTML = filtered.map(b => {
+    const isOpen = autoOpen || state.openBlocks.has(b.roman);
+    const rolesBadges = b.roles.map(rid => {
+      const r = ROLE_MAP[rid];
+      return r ? '<span class="block-role-badge">' + esc(roleLabel(r, true)) + '</span>' : "";
+    }).join("");
+
+    const headingHtml = state.lang === "kaz"
+      ? '<div class="block-kaz">' + highlight(b.kazTitle, q) + '</div>'
+      : state.lang === "rus"
+      ? '<div class="block-kaz">' + highlight(b.rusTitle, q) + '</div>'
+      : '<div class="block-kaz">' + highlight(b.kazTitle, q) + '</div><div class="block-rus">' + highlight(b.rusTitle, q) + '</div>';
+
+    const cardsHtml = b.items.map(it => {
+      const starred = state.favorites.has(it.n);
+      const reqText = state.lang === "kaz"
+        ? (it.kazReq || it.rusReq)
+        : state.lang === "rus"
+        ? (it.rusReq || it.kazReq)
+        : (it.rusReq && it.kazReq && it.rusReq !== it.kazReq ? it.kazReq + " • " + it.rusReq : (it.rusReq || it.kazReq));
+
+      const kazRow = state.lang !== "rus"
+        ? '<div class="doc-lang-row"><span class="lang-tag kaz">ҚАЗ</span><a class="doc-title-link" href="' + esc(it.kazUrl) + '" target="_blank" rel="noopener">' + highlight(it.kazTitle, q) + '</a></div>'
+        : "";
+      const rusRow = state.lang !== "kaz"
+        ? '<div class="doc-lang-row"><span class="lang-tag rus">РУС</span><a class="doc-title-link rus-text" href="' + esc(it.rusUrl) + '" target="_blank" rel="noopener">' + highlight(it.rusTitle, q) + '</a></div>'
+        : "";
+
+      let noteHtml = "";
+      if (it.noteKz || it.noteRu) {
+        const rows = [];
+        if (state.lang !== "rus" && it.noteKz) {
+          rows.push('<div class="doc-note-row"><span class="doc-note-badge">ҚАЗ</span>' + highlight(it.noteKz, q) + '</div>');
+        }
+        if (state.lang !== "kaz" && it.noteRu) {
+          rows.push('<div class="doc-note-row"><span class="doc-note-badge">РУС</span>' + highlight(it.noteRu, q) + '</div>');
+        }
+        if (rows.length) noteHtml = '<div class="doc-note">' + rows.join("") + '</div>';
+      }
+
+      const copyUrl = state.lang === "kaz" ? it.kazUrl : it.rusUrl;
+
+      return '<article class="npa-card" data-n="' + it.n + '">' +
+        '<div class="card-top">' +
+          '<div class="card-meta-left">' +
+            '<span class="doc-num">№ ' + it.n + '</span>' +
+            (reqText ? '<span class="doc-req">' + highlight(reqText, q) + '</span>' : '') +
+          '</div>' +
+          '<div class="card-tools">' +
+            '<button type="button" class="icon-btn' + (starred ? ' starred' : '') + '" data-fav="' + it.n + '" aria-label="Избранное">' + (starred ? '★' : '☆') + '</button>' +
+            '<button type="button" class="icon-btn" data-copy="' + esc(copyUrl) + '" title="' + esc(copyUrl) + '">' + copyLbl + '</button>' +
+          '</div>' +
+        '</div>' +
+        kazRow +
+        rusRow +
+        noteHtml +
+        '<div class="card-actions">' +
+          '<a class="adilet-btn kaz-btn" href="' + esc(it.kazUrl) + '" target="_blank" rel="noopener">Әділет (Қаз) ↗</a>' +
+          '<a class="adilet-btn rus-btn" href="' + esc(it.rusUrl) + '" target="_blank" rel="noopener">Әділет (Рус) ↗</a>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+
+    return '<details class="npa-block" id="block-' + b.roman + '" data-roman="' + b.roman + '"' + (isOpen ? ' open' : '') + '>' +
+      '<summary class="block-summary">' +
+        '<div class="block-left">' +
+          '<span class="block-roman">' + b.roman + '</span>' +
+          '<div class="block-headings">' +
+            headingHtml +
+            '<div class="block-roles-row">' + rolesBadges + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="block-right">' +
+          '<span class="block-count">' + b.items.length + ' НҚА</span>' +
+          '<span class="block-chevron">▼</span>' +
+        '</div>' +
+      '</summary>' +
+      '<div class="block-body">' + cardsHtml + '</div>' +
+    '</details>';
+  }).join("");
+}
+
+// Event listeners
+document.querySelectorAll(".lang-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.lang = btn.dataset.lang;
+    renderAll();
+  });
+});
+
+els.searchInput.addEventListener("input", () => {
+  state.query = els.searchInput.value;
+  renderAll();
+});
+
+els.searchClear.addEventListener("click", () => {
+  state.query = "";
+  els.searchInput.value = "";
+  renderAll();
+  els.searchInput.focus();
+});
+
+els.quickChipsRow.addEventListener("click", e => {
+  const chip = e.target.closest(".quick-chip");
+  if (!chip) return;
+  const qVal = chip.dataset.quick || "";
+  state.query = normStr(state.query.trim()) === normStr(qVal) ? "" : qVal;
+  els.searchInput.value = state.query;
+  renderAll();
+});
+
+els.rolesChips.addEventListener("click", e => {
+  const chip = e.target.closest(".role-chip");
+  if (!chip) return;
+  state.role = chip.dataset.role;
+  renderAll();
+});
+
+els.favToggleBtn.addEventListener("click", () => {
+  state.favOnly = !state.favOnly;
+  renderAll();
+});
+
+els.resetBtn.addEventListener("click", () => {
+  state.query = "";
+  state.role = "all";
+  state.favOnly = false;
+  els.searchInput.value = "";
+  renderAll();
+});
+
+els.expandAllBtn.addEventListener("click", () => {
+  BLOCKS.forEach(b => state.openBlocks.add(b.roman));
+  document.querySelectorAll(".npa-block").forEach(d => d.setAttribute("open", ""));
+});
+
+els.collapseAllBtn.addEventListener("click", () => {
+  state.openBlocks.clear();
+  document.querySelectorAll(".npa-block").forEach(d => d.removeAttribute("open"));
+});
+
+els.tocList.addEventListener("click", e => {
+  const btn = e.target.closest(".toc-link");
+  if (!btn) return;
+  const roman = btn.dataset.jump;
+  state.openBlocks.add(roman);
+  const el = document.getElementById("block-" + roman);
+  if (el) {
+    el.setAttribute("open", "");
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+});
+
+els.blocksContainer.addEventListener("click", e => {
+  const favBtn = e.target.closest("[data-fav]");
+  if (favBtn) {
+    const n = Number(favBtn.dataset.fav);
+    if (state.favorites.has(n)) {
+      state.favorites.delete(n);
+      showToast(state.lang === "kaz" ? "Таңдаулылардан алынды" : "Убрано из избранного");
+    } else {
+      state.favorites.add(n);
+      showToast(state.lang === "kaz" ? "Таңдаулыларға сақталды ★" : "Добавлено в избранное ★");
+    }
+    saveFavs();
+    renderAll();
+    return;
+  }
+
+  const copyBtn = e.target.closest("[data-copy]");
+  if (copyBtn) {
+    const url = copyBtn.dataset.copy;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => {
+        showToast(state.lang === "kaz" ? "Сілтеме көшірілді!" : "Ссылка скопирована!");
+      }).catch(() => {
+        showToast(url);
+      });
+    } else {
+      showToast(url);
+    }
+    return;
+  }
+});
+
+els.blocksContainer.addEventListener("toggle", e => {
+  const det = e.target;
+  if (!det.classList || !det.classList.contains("npa-block")) return;
+  const roman = det.dataset.roman;
+  if (det.open) state.openBlocks.add(roman);
+  else state.openBlocks.delete(roman);
+}, true);
+
+document.getElementById("backToTop").addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+renderAll();
+</script>
+</body>
+</html>
